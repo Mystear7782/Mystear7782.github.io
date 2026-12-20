@@ -117,10 +117,12 @@ export function StatTile({
   return (
     <div className="stat-box tile">
       <div className="stat-label">{label}</div>
-      <span className="stat-val" style={color ? { color } : undefined}>
-        {value}
-      </span>
-      {unit && <span className="stat-unit"> {unit}</span>}
+      <div className="stat-figure">
+        <span className="stat-val" style={color ? { color } : undefined}>
+          {value}
+        </span>
+        {unit && <span className="stat-unit"> {unit}</span>}
+      </div>
     </div>
   )
 }

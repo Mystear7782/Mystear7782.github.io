@@ -1,5 +1,5 @@
 import type { CSSProperties, MouseEvent, PointerEvent } from 'react'
-import { DragHandleIcon } from '@/components/icons'
+import { ChevronRightIcon, DragHandleIcon } from '@/components/icons'
 import { BODYWEIGHT, tagClass } from '@/lib/constants'
 import { fmtDate } from '@/lib/format'
 import { isCardioMenu, type MenuStats } from '@/lib/stats'
@@ -42,11 +42,7 @@ export function MenuRow({ menu, stats, onOpen, handle, rowRef, style, dragging, 
         <div className="menu-row-tags">
           <span className={`tag ${tagClass(menu.type)}`}>{menu.type}</span>
           {menu.archived && <span className="tag tag-archived">アーカイブ済</span>}
-          {stats.lastDate && (
-            <span style={{ fontSize: 12, color: 'var(--text3)' }}>
-              最終: {fmtDate(stats.lastDate)}
-            </span>
-          )}
+          {stats.lastDate && <span className="menu-row-last">最終: {fmtDate(stats.lastDate)}</span>}
         </div>
       </div>
       <div className="menu-row-right">
@@ -60,10 +56,12 @@ export function MenuRow({ menu, stats, onOpen, handle, rowRef, style, dragging, 
             <div className="row-1rm-label">最大1RM</div>
           </>
         ) : (
-          <div style={{ fontSize: 13, color: 'var(--text3)' }}>未記録</div>
+          <div className="menu-row-none">未記録</div>
         )}
       </div>
-      <span className="row-chevron">›</span>
+      <span className="row-chevron">
+        <ChevronRightIcon />
+      </span>
     </div>
   )
 }

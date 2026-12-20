@@ -28,7 +28,9 @@ export function MenuFields({
   const isCardio = category === CARDIO
   return (
     <>
-      <div className="card-label">部位</div>
+      <label className="card-label" htmlFor={`${idPrefix}sel-cat`}>
+        部位
+      </label>
       <div className="form-group">
         <div className="sel-wrap">
           <select
@@ -51,21 +53,25 @@ export function MenuFields({
       <div id={`${idPrefix}type-section`} style={{ display: isCardio ? 'none' : 'block' }}>
         <div className="card-label">種別</div>
         <div className="form-group">
-          <div className="type-chips">
+          <div className="type-chips" role="group" aria-label="種別">
             {SELECTABLE_TYPES.map((t) => (
-              <div
+              <button
+                type="button"
                 key={t}
+                aria-pressed={type === t}
                 className={`type-chip${type === t ? ' sel' : ''}`}
                 data-type={t}
                 onClick={() => onTypeChange(t)}
               >
                 {TYPE_ICONS[t]} {t}
-              </div>
+              </button>
             ))}
           </div>
         </div>
       </div>
-      <div className="card-label">メニュー名</div>
+      <label className="card-label" htmlFor={`${idPrefix}inp-name`}>
+        メニュー名
+      </label>
       <div className="form-group">
         <input
           type="text"
