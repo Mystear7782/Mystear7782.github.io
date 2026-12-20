@@ -23,7 +23,7 @@ export function SessionBar({ menu, time }: { menu: Exercise; time: string }) {
     <div className="set-session-bar">
       📋 <strong>{menu.name}</strong>
       {time && time !== '00:00' && (
-        <span style={{ fontSize: 11, color: 'var(--nav-text)' }}>· {time}</span>
+        <span style={{ fontSize: 12, color: 'var(--label2)' }}>· {time}</span>
       )}
     </div>
   )

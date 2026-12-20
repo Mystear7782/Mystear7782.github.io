@@ -181,12 +181,7 @@ export function MenuDetailPage() {
           )}
           <button
             type="button"
-            className="btn-action"
-            style={{
-              borderColor: 'var(--green)',
-              color: 'var(--green-t)',
-              background: 'var(--green-bg)',
-            }}
+            className="btn-action csv-export"
             onClick={() => exportMenuCsv(menu, menuSessions)}
           >
             <DownloadIcon />
@@ -299,14 +294,14 @@ function HistoryRow({
 }) {
   const timeLabel =
     session.time && session.time !== '00:00' ? (
-      <div style={{ fontSize: 10, color: 'var(--text3)' }}>{session.time}</div>
+      <div style={{ fontSize: 12, color: 'var(--text3)' }}>{session.time}</div>
     ) : null
   const del = (
     <td>
       <button
         type="button"
         className="btn-del"
-        style={{ fontSize: 11, padding: '4px 7px' }}
+        style={{ fontSize: 12, padding: '4px 7px' }}
         aria-label="セッションを削除"
         onClick={(e) => {
           e.stopPropagation()

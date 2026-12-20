@@ -44,7 +44,7 @@ export function AnalysisDetailPage() {
             <>
               <div style={{ marginBottom: 16 }}>
                 <div
-                  style={{ fontSize: 20, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}
+                  style={{ fontSize: 22, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}
                 >
                   {menu.name}
                 </div>

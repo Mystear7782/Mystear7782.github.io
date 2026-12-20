@@ -142,7 +142,7 @@ export function MealPage() {
         <div style={{ marginTop: 10, marginBottom: 10 }}>
           <NutrientInput id="meal-inp-carb" label="炭水化物" value={carb} onChange={setCarb} />
         </div>
-        <div style={{ fontSize: 12, color: 'var(--text3)', marginBottom: 14 }}>
+        <div style={{ fontSize: 13, color: 'var(--text3)', marginBottom: 14 }}>
           推定カロリー: <span id="meal-cal-preview">{preview}</span> kcal
         </div>
         <LoadingButton
@@ -183,9 +183,9 @@ export function MealPage() {
               const totalCal = items.reduce((s, m) => s + (m.calories_kcal ?? 0), 0)
               return (
                 <div key={d}>
-                  <div className="sec-title" style={{ fontSize: 13, margin: '16px 0 8px' }}>
+                  <div className="sec-title" style={{ fontSize: 15, margin: '16px 0 8px' }}>
                     {fmtDate(d)}
-                    <span style={{ color: 'var(--text3)', fontWeight: 400, fontSize: 12 }}>
+                    <span style={{ color: 'var(--text3)', fontWeight: 400, fontSize: 13 }}>
                       {' '}
                       ・ 合計 {totalCal.toFixed(0)} kcal
                     </span>

@@ -156,7 +156,7 @@ export function StrengthForm({ menu, session, draft, onDraftChange, onSaved }: S
       </div>
       <div className="set-list" id="set-list">
         {sets.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: 24, color: 'var(--text3)', fontSize: 13 }}>
+          <div style={{ textAlign: 'center', padding: 24, color: 'var(--text3)', fontSize: 15 }}>
             まだセットが追加されていません
           </div>
         ) : (

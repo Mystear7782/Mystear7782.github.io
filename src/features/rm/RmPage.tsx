@@ -103,14 +103,14 @@ export function RmPage() {
               inputMode="decimal"
               min="0"
               step="0.5"
-              style={{ fontSize: 16, padding: '10px 40px 10px 12px' }}
+              style={{ fontSize: 17, padding: '10px 40px 10px 12px' }}
               value={max}
               onChange={(e) => setMax(e.target.value)}
             />
             <span className="big-unit">kg</span>
           </div>
         </div>
-        <div style={{ fontSize: 11, color: 'var(--text3)', marginBottom: 12 }}>
+        <div style={{ fontSize: 12, color: 'var(--text3)', marginBottom: 12 }}>
           推定1RM計算から自動入力されます
         </div>
         <div id="rm-table-wrap">

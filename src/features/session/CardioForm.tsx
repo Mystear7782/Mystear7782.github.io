@@ -210,7 +210,7 @@ function CardioInput({
   return (
     <div className="cardio-field">
       <label htmlFor={id}>
-        {label} {required && <span style={{ color: 'var(--red)', fontSize: 10 }}>必須</span>}
+        {label} {required && <span style={{ color: 'var(--red)', fontSize: 12 }}>必須</span>}
       </label>
       <div className="cardio-input-wrap">
         <input type="number" className="cardio-input" id={id} min="0" {...input} />
@@ -234,7 +234,7 @@ function PreviewStat({
     <div className="cardio-stat">
       <div className="cardio-stat-val">
         {value}
-        <span style={{ fontSize: 12, fontWeight: 400, color: 'var(--text3)' }}> {unit}</span>
+        <span style={{ fontSize: 13, fontWeight: 400, color: 'var(--text3)' }}> {unit}</span>
       </div>
       <div className="cardio-stat-label">{label}</div>
     </div>

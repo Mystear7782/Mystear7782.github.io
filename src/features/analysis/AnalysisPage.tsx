@@ -308,7 +308,7 @@ function MenuAnalysisList({
                       {!st.isCardio && st.maxOrm > 0 ? ` · 最大1RM ${st.maxOrm} kg` : ''}
                     </div>
                   </div>
-                  <span style={{ color: 'var(--text3)', fontSize: 16 }}>›</span>
+                  <span style={{ color: 'var(--text3)', fontSize: 17 }}>›</span>
                 </div>
               )
             })}

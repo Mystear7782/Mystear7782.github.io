@@ -43,7 +43,7 @@ export function MenuRow({ menu, stats, onOpen, handle, rowRef, style, dragging, 
           <span className={`tag ${tagClass(menu.type)}`}>{menu.type}</span>
           {menu.archived && <span className="tag tag-archived">アーカイブ済</span>}
           {stats.lastDate && (
-            <span style={{ fontSize: 11, color: 'var(--text3)' }}>
+            <span style={{ fontSize: 12, color: 'var(--text3)' }}>
               最終: {fmtDate(stats.lastDate)}
             </span>
           )}
@@ -60,7 +60,7 @@ export function MenuRow({ menu, stats, onOpen, handle, rowRef, style, dragging, 
             <div className="row-1rm-label">最大1RM</div>
           </>
         ) : (
-          <div style={{ fontSize: 12, color: 'var(--text3)' }}>未記録</div>
+          <div style={{ fontSize: 13, color: 'var(--text3)' }}>未記録</div>
         )}
       </div>
       <span className="row-chevron">›</span>

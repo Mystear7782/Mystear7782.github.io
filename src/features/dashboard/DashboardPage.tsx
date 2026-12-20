@@ -79,7 +79,7 @@ export function DashboardPage() {
       } else {
         // 比較対象がまだ無い(記録が1件のみ)場合は現在値をそのまま出す
         weightLabel = String(latest.weight_kg)
-        weightColor = 'var(--accent)'
+        weightColor = 'var(--text)'
       }
     }
     for (const w of weights.data ?? []) {
@@ -113,13 +113,11 @@ export function DashboardPage() {
       </div>
       <div className="stats-grid" id="dash-stats" style={{ marginTop: 0, marginBottom: 18 }}>
         <div className="stat-box">
-          <div className="stat-val" style={{ color: 'var(--accent)' }}>
-            {summary.sessionCount}
-          </div>
+          <div className="stat-val">{summary.sessionCount}</div>
           <div className="stat-label">セッション</div>
         </div>
         <div className="stat-box">
-          <div className="stat-val" style={{ color: 'var(--accent)' }}>
+          <div className="stat-val">
             {summary.totalVolume > 0 ? summary.totalVolume.toFixed(0) : '—'}
           </div>
           <div className="stat-unit">{summary.totalVolume > 0 ? 'kg' : ''}</div>

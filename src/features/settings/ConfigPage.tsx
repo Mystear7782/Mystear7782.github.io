@@ -23,7 +23,7 @@ export function ConfigPage() {
       <SectionHead title="設定" sub="アカウントの確認とログアウト" />
       <div className="card">
         <div className="card-label">ログイン中のアカウント</div>
-        <div id="config-account" style={{ fontSize: 14, marginBottom: 14, wordBreak: 'break-all' }}>
+        <div id="config-account" style={{ fontSize: 15, marginBottom: 14, wordBreak: 'break-all' }}>
           {session?.user.email ?? '—'}
         </div>
         <LoadingButton
