@@ -1,6 +1,13 @@
 import { useMemo, useState } from 'react'
 import { useDeleteMeal, useMeals, useSaveMeal } from '@/api/meals'
-import { EmptyState, LoadingButton, Page, QueryBoundary, SectionHead } from '@/components/ui'
+import {
+  EmptyState,
+  ListCard,
+  LoadingButton,
+  Page,
+  QueryBoundary,
+  SectionHead,
+} from '@/components/ui'
 import { MEAL_TYPES } from '@/lib/constants'
 import { fmtDate, today } from '@/lib/format'
 import { calcMealCalories } from '@/lib/one-rm'
@@ -114,18 +121,20 @@ export function MealPage() {
         </div>
         <div className="form-group">
           <label htmlFor="meal-inp-type">区分</label>
-          <select
-            className="form-input"
-            id="meal-inp-type"
-            value={mealType}
-            onChange={(e) => setMealType(e.target.value)}
-          >
-            {MEAL_TYPES.map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
-            ))}
-          </select>
+          <div className="sel-wrap">
+            <select
+              className="form-select"
+              id="meal-inp-type"
+              value={mealType}
+              onChange={(e) => setMealType(e.target.value)}
+            >
+              {MEAL_TYPES.map((t) => (
+                <option key={t} value={t}>
+                  {t}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
         <div className="rm-input-row">
           <NutrientInput
@@ -136,10 +145,10 @@ export function MealPage() {
           />
           <NutrientInput id="meal-inp-fat" label="脂質" value={fat} onChange={setFat} />
         </div>
-        <div style={{ marginTop: 10, marginBottom: 10 }}>
+        <div className="form-group">
           <NutrientInput id="meal-inp-carb" label="炭水化物" value={carb} onChange={setCarb} />
         </div>
-        <div style={{ fontSize: 13, color: 'var(--text3)', marginBottom: 14 }}>
+        <div className="meal-preview">
           推定カロリー: <span id="meal-cal-preview">{preview}</span> kcal
         </div>
         <LoadingButton
@@ -151,13 +160,7 @@ export function MealPage() {
           {editingId ? '更新する' : '記録する'}
         </LoadingButton>
         {editingId && (
-          <button
-            type="button"
-            className="btn-mini"
-            id="meal-cancel-btn"
-            style={{ marginTop: 8, width: '100%' }}
-            onClick={resetForm}
-          >
+          <button type="button" className="btn-mini block" id="meal-cancel-btn" onClick={resetForm}>
             キャンセル
           </button>
         )}
@@ -180,40 +183,38 @@ export function MealPage() {
               const totalCal = items.reduce((s, m) => s + (m.calories_kcal ?? 0), 0)
               return (
                 <div key={d}>
-                  <div className="sec-title" style={{ fontSize: 15, margin: '16px 0 8px' }}>
+                  <div className="sec-title meal-day">
                     {fmtDate(d)}
-                    <span style={{ color: 'var(--text3)', fontWeight: 400, fontSize: 13 }}>
-                      {' '}
-                      ・ 合計 {totalCal.toFixed(0)} kcal
-                    </span>
+                    <span> ・ 合計 {totalCal.toFixed(0)} kcal</span>
                   </div>
-                  {items.map((m) => (
-                    <div className="prog-card" key={m.id}>
-                      <div className="prog-card-head">
-                        <div>
-                          <div className="prog-card-name">
-                            {m.meal_type} ・ {(m.calories_kcal ?? 0).toFixed(0)} kcal
-                          </div>
-                          <div className="prog-card-meta">
-                            P {m.protein_g}g ・ F {m.fat_g}g ・ C {m.carb_g}g
+                  <ListCard className="rec-list">
+                    {items.map((m) => (
+                      <div className="prog-card" key={m.id}>
+                        <div className="prog-card-head">
+                          <div>
+                            <div className="prog-card-name">
+                              {m.meal_type} ・ {(m.calories_kcal ?? 0).toFixed(0)} kcal
+                            </div>
+                            <div className="prog-card-meta">
+                              P {m.protein_g}g ・ F {m.fat_g}g ・ C {m.carb_g}g
+                            </div>
                           </div>
                         </div>
+                        <div className="rec-actions">
+                          <button type="button" className="btn-mini" onClick={() => edit(m)}>
+                            編集
+                          </button>
+                          <button
+                            type="button"
+                            className="btn-mini danger"
+                            onClick={() => del(m.id)}
+                          >
+                            削除
+                          </button>
+                        </div>
                       </div>
-                      <div className="menu-actions" style={{ marginTop: 10, marginBottom: 0 }}>
-                        <button type="button" className="btn-mini" onClick={() => edit(m)}>
-                          編集
-                        </button>
-                        <button
-                          type="button"
-                          className="btn-mini"
-                          style={{ borderColor: 'var(--red)', color: 'var(--red-t)' }}
-                          onClick={() => del(m.id)}
-                        >
-                          削除
-                        </button>
-                      </div>
-                    </div>
-                  ))}
+                    ))}
+                  </ListCard>
                 </div>
               )
             })

@@ -127,7 +127,7 @@ label.card-label{display:block}
 
 /* FORM */
 .form-group{margin-bottom:14px}
-.form-group label{display:block;font-size:13px;font-weight:500;color:var(--text2);margin-bottom:7px}
+.form-group label{display:block;font-size:13px;font-weight:600;color:var(--label2);margin-bottom:6px}
 .form-select,.form-input{width:100%;min-height:44px;background:var(--fill);border:1px solid transparent;color:var(--label);font-family:var(--font);border-radius:var(--r-input);outline:none;transition:border-color .18s,box-shadow .18s;font-size:17px;padding:10px 14px;appearance:none}
 .form-select:focus,.form-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--tint-soft)}
 .form-input::placeholder{color:var(--text3)}
@@ -260,7 +260,7 @@ label.card-label{display:block}
 .big-wrap{position:relative}
 .big-input{width:100%;background:var(--fill);border:1px solid transparent;color:var(--label);font-family:var(--font);border-radius:var(--r-input);outline:none;transition:border-color .18s,box-shadow .18s;font-size:30px;font-weight:700;padding:10px 40px 10px 14px}
 .big-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--tint-soft)}
-.big-unit{position:absolute;right:12px;bottom:14px;font-size:12px;color:var(--text3);font-weight:600}
+.big-unit{position:absolute;right:12px;bottom:14px;font-size:13px;color:var(--label2);font-weight:600}
 .orm-preview{background:var(--fill);border-radius:var(--r-tile);padding:10px 12px;font-size:13px;color:var(--label2);margin-bottom:12px;min-height:40px}
 .set-list{padding:0 8px 0 16px}
 .set-head,.set-row{display:grid;grid-template-columns:40px minmax(0,1.2fr) minmax(0,.9fr) minmax(0,1.2fr) 20px 44px;column-gap:6px;align-items:center}
@@ -368,15 +368,15 @@ label.card-label{display:block}
 .ana-menu-meta{font-size:13px;color:var(--text3);margin-top:3px}
 
 /* Analysis detail */
-.chart-card{background:var(--surface);border:1px solid transparent;border-radius:var(--r-card);padding:16px;margin-bottom:14px}
+.chart-card{background:var(--card);border-radius:var(--r-card);padding:16px;margin-bottom:12px}
 .chart-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.chart-title{font-size:15px;font-weight:700;color:var(--text)}
+.chart-title{font-size:17px;font-weight:600;color:var(--label)}
 .chart-wrap{position:relative;height:200px}
 
 /* RM CALCULATOR */
 .rm-input-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .rm-input-box{display:flex;flex-direction:column;gap:5px}
-.rm-input-box label{font-size:13px;color:var(--text3)}
+.rm-input-box label{font-size:13px;font-weight:600;color:var(--label2)}
 .rm-input-wrap{position:relative}
 .rm-result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .rm-result-card{background:var(--bg3);border:1px solid transparent;border-radius:var(--r-tile);padding:12px;text-align:center}
@@ -398,12 +398,27 @@ label.card-label{display:block}
 #edit-menu-modal.show,#menuset-modal.show{display:flex}
 .btn-mini{min-height:44px;min-width:44px;padding:0 16px;background:var(--fill);border-radius:22px;color:var(--tint);font-size:15px;font-weight:600;cursor:pointer}
 .btn-mini:hover{opacity:.85}
+.btn-mini.danger{color:var(--danger)}
+.btn-mini.block{width:100%;margin-top:8px}
 .prog-card{background:var(--surface);border:1px solid transparent;border-radius:var(--r-list);padding:16px;margin-bottom:12px}
 .prog-card.clickable{cursor:pointer;transition:border-color .15s}
 .prog-card.clickable:hover{border-color:var(--accent)}
 .prog-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .prog-card-name{font-size:17px;font-weight:700;color:var(--text)}
 .prog-card-meta{font-size:13px;color:var(--text3);margin-top:4px}
+/* 記録の一覧（1枚のカードに行を並べる） */
+.rec-list .prog-card{display:flex;align-items:center;gap:8px;min-height:64px;margin:0;padding:10px 0;background:transparent;border:none;border-radius:0}
+.rec-list .prog-card + .prog-card{border-top:1px solid var(--sep)}
+.rec-list .prog-card-head{flex:1;min-width:0;justify-content:flex-start}
+.rec-list .prog-card-name{font-weight:400}
+.rec-list .prog-card-meta{margin-top:0;font-size:13px;color:var(--label2)}
+.rec-actions{display:flex;gap:8px;flex-shrink:0}
+.rec-actions .btn-mini{padding:0 12px}
+/* 食事: 日付の見出しと推定カロリー */
+.sec-title.meal-day{font-size:13px;line-height:18px;font-weight:600;color:var(--label2);padding:0 16px;margin:20px 0 8px}
+.meal-day span{font-weight:400}
+.meal-preview{font-size:15px;color:var(--label2);margin-bottom:12px}
+#meal-cal-preview{font-size:22px;font-weight:600;color:var(--energy)}
 .menuset-checklist{max-height:280px;overflow-y:auto;border:1px solid transparent;border-radius:var(--r-tile);padding:6px}
 .menuset-check-row{display:flex;align-items:center;gap:8px;padding:8px 6px;font-size:15px;color:var(--text);cursor:pointer;border-radius:6px}
 .menuset-check-row:hover{background:var(--bg3)}
