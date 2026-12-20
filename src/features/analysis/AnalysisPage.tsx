@@ -3,7 +3,7 @@ import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { useExercises } from '@/api/exercises'
 import { useSessions } from '@/api/sessions'
 import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from '@/components/icons'
-import { EmptyState, Page, QueryBoundary, SectionHead } from '@/components/ui'
+import { EmptyState, Page, QueryBoundary, SectionHead, Segment } from '@/components/ui'
 import { ANALYSIS_CATEGORIES, dotColor } from '@/lib/constants'
 import { fmtDate, today, ymd } from '@/lib/format'
 import { groupByExercise, isCardioMenu, menuStats, sessionStats } from '@/lib/stats'
@@ -52,24 +52,14 @@ export function AnalysisPage() {
   return (
     <Page id="analysis">
       <SectionHead sub="トレーニングの記録を可視化します" />
-      <div className="ana-tabs">
-        <button
-          type="button"
-          className={`ana-tab${tab === 'cal' ? ' active' : ''}`}
-          id="ana-tab-cal"
-          onClick={() => setState({ tab: null })}
-        >
-          カレンダー
-        </button>
-        <button
-          type="button"
-          className={`ana-tab${tab === 'menu' ? ' active' : ''}`}
-          id="ana-tab-menu"
-          onClick={() => setState({ tab: 'menu' })}
-        >
-          メニュー
-        </button>
-      </div>
+      <Segment
+        items={[
+          { value: 'cal', label: 'カレンダー', id: 'ana-tab-cal' },
+          { value: 'menu', label: 'メニュー', id: 'ana-tab-menu' },
+        ]}
+        value={tab === 'cal' ? 'cal' : 'menu'}
+        onChange={(v) => (v === 'cal' ? setState({ tab: null }) : setState({ tab: 'menu' }))}
+      />
       <QueryBoundary
         isPending={exercises.isPending || sessions.isPending}
         isError={(exercises.isError && !exercises.data) || (sessions.isError && !sessions.data)}

@@ -9,6 +9,7 @@ import { SettingsIcon } from './icons'
 import { Sidebar } from './Sidebar'
 import { ToastHost } from './ToastHost'
 import { TopProgress } from './TopProgress'
+import { IconButton } from './ui'
 
 type RouteHandle = { title?: string }
 
@@ -47,16 +48,15 @@ export function AppLayout() {
         <div id="content" ref={content}>
           <div id="header">
             <div id="header-back" ref={setBackSlot} />
-            <button
-              type="button"
+            <IconButton
               id="hamburger"
-              className={`icon-btn glass${sidebarOpen ? ' open' : ''}`}
-              aria-label="設定・その他メニュー"
+              className={sidebarOpen ? 'open' : undefined}
+              label="設定・その他メニュー"
               aria-expanded={sidebarOpen}
               onClick={() => setSidebarOpen((v) => !v)}
             >
               <SettingsIcon />
-            </button>
+            </IconButton>
           </div>
           <h1 id="page-title">{pageTitle}</h1>
           <HeaderSlotContext.Provider value={backSlot}>

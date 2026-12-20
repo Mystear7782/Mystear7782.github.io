@@ -2,7 +2,6 @@
 import {
   CategoryScale,
   Chart as ChartJS,
-  Filler,
   LinearScale,
   LineElement,
   PointElement,
@@ -12,7 +11,7 @@ import {
 import { useSyncExternalStore } from 'react'
 import { Line } from 'react-chartjs-2'
 
-ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Filler, Tooltip)
+ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Tooltip)
 
 const DARK_QUERY = '(prefers-color-scheme:dark)'
 
@@ -57,7 +56,7 @@ export function LineChart({ id, labels, data, label, unit = 'kg' }: Props) {
       tooltip: { callbacks: { label: (ctx) => ` ${ctx.parsed.y} ${unit}` } },
     },
     scales: {
-      x: { grid: { color: grid }, ticks: { ...ticks, maxRotation: 45 } },
+      x: { grid: { display: false }, ticks: { ...ticks, maxRotation: 45 } },
       y: { grid: { color: grid }, ticks, beginAtZero: false },
     },
   }
@@ -74,12 +73,10 @@ export function LineChart({ id, labels, data, label, unit = 'kg' }: Props) {
             data,
             borderColor: tint,
             pointBackgroundColor: tint,
-            backgroundColor: token('--tint-soft'),
-            borderWidth: 2,
-            pointRadius: 4,
-            pointHoverRadius: 6,
-            fill: true,
-            tension: 0.3,
+            borderWidth: 3,
+            pointRadius: 5,
+            pointHoverRadius: 7,
+            tension: 0,
           },
         ],
       }}
