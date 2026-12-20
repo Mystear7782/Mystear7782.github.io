@@ -5,7 +5,7 @@ import { queryKeys } from '@/api/keys'
 import { fetchExercises } from '@/api/exercises'
 import { fetchSessions, useSessions } from '@/api/sessions'
 import { DownloadIcon, FileIcon, InfoIcon, UploadIcon } from '@/components/icons'
-import { Page, SectionHead } from '@/components/ui'
+import { ListCard, Page, SectionHead } from '@/components/ui'
 import { CARDIO_HEADER, STRENGTH_HEADER } from '@/lib/csv'
 import { reportError } from '@/lib/errors'
 import { CsvFormatError, importCsvText, summaryMessage } from './importCsv'
@@ -62,28 +62,30 @@ export function CsvPage() {
           <DownloadIcon />
           エクスポート
         </div>
-        <button
-          type="button"
-          className="csv-btn"
-          onClick={() => exportAllCsv('strength', menus, all)}
-        >
-          <FileIcon />
-          <div className="csv-btn-body">
-            <div className="csv-btn-label">筋トレ記録をエクスポート</div>
-            <div className="csv-btn-sub">胸・背中・肩・足・腕のメニュー全件</div>
-          </div>
-        </button>
-        <button
-          type="button"
-          className="csv-btn"
-          onClick={() => exportAllCsv('cardio', menus, all)}
-        >
-          <FileIcon />
-          <div className="csv-btn-body">
-            <div className="csv-btn-label">有酸素運動記録をエクスポート</div>
-            <div className="csv-btn-sub">有酸素運動のメニュー全件</div>
-          </div>
-        </button>
+        <ListCard className="csv-list">
+          <button
+            type="button"
+            className="csv-btn"
+            onClick={() => exportAllCsv('strength', menus, all)}
+          >
+            <FileIcon />
+            <div className="csv-btn-body">
+              <div className="csv-btn-label">筋トレ記録をエクスポート</div>
+              <div className="csv-btn-sub">胸・背中・肩・足・腕のメニュー全件</div>
+            </div>
+          </button>
+          <button
+            type="button"
+            className="csv-btn"
+            onClick={() => exportAllCsv('cardio', menus, all)}
+          >
+            <FileIcon />
+            <div className="csv-btn-body">
+              <div className="csv-btn-label">有酸素運動記録をエクスポート</div>
+              <div className="csv-btn-sub">有酸素運動のメニュー全件</div>
+            </div>
+          </button>
+        </ListCard>
       </div>
 
       <div className="csv-section">
@@ -111,7 +113,7 @@ export function CsvPage() {
           <input
             type="file"
             accept=".csv,text/csv"
-            style={{ display: 'none' }}
+            className="sr-only"
             onChange={onFile}
             disabled={busy}
           />

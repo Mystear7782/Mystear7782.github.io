@@ -70,6 +70,7 @@ export function DateTimeRow({
         type="time"
         className="date-input time-input"
         id="sess-time"
+        aria-label="記録時刻"
         value={value.time}
         onChange={(e) => change({ ...value, time: e.target.value })}
       />

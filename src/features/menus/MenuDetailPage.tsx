@@ -283,7 +283,9 @@ function HistoryRow({
   onDelete: () => void
 }) {
   const timeLabel =
-    session.time && session.time !== '00:00' ? <div className="td-time">{session.time}</div> : null
+    session.time && session.time !== '00:00' ? (
+      <span className="td-time">{session.time}</span>
+    ) : null
   const del = (
     <td>
       <button
@@ -301,8 +303,11 @@ function HistoryRow({
   )
   const dateCell = (
     <td className="td-date">
-      {fmtDate(session.date)}
-      {timeLabel}
+      {/* 行のonClickで開く。ボタンはキーボード操作のために置いている */}
+      <button type="button" className="td-link">
+        {fmtDate(session.date)}
+        {timeLabel}
+      </button>
     </td>
   )
 

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ChevronRightIcon } from '@/components/icons'
 import { useNavigate } from 'react-router-dom'
 import { useExercises } from '@/api/exercises'
 import { useDeleteMenuSet, useMenuSets } from '@/api/menuSets'
@@ -58,15 +59,17 @@ export function MenuSetListPage() {
                 className="prog-card clickable"
                 onClick={() => navigate(`/menu-sets/${set.id}`)}
               >
-                <div className="prog-card-head">
-                  <div>
-                    <div className="prog-card-name">{set.name}</div>
-                    <div className="prog-card-meta">
+                <button type="button" className="prog-card-head">
+                  <span>
+                    <span className="prog-card-name">{set.name}</span>
+                    <span className="prog-card-meta">
                       {set.exerciseIds.filter((id) => menuIds.has(id)).length}件のメニュー
-                    </div>
-                  </div>
-                  <span className="row-chevron">›</span>
-                </div>
+                    </span>
+                  </span>
+                  <span className="row-chevron">
+                    <ChevronRightIcon />
+                  </span>
+                </button>
                 <div className="menu-actions" style={{ marginTop: 10, marginBottom: 0 }}>
                   <button
                     type="button"
@@ -80,8 +83,7 @@ export function MenuSetListPage() {
                   </button>
                   <button
                     type="button"
-                    className="btn-mini"
-                    style={{ borderColor: 'var(--red)', color: 'var(--red-t)' }}
+                    className="btn-mini danger"
                     onClick={(e) => {
                       e.stopPropagation()
                       void del(set)

@@ -110,9 +110,7 @@ export function RmPage() {
             <span className="big-unit">kg</span>
           </div>
         </div>
-        <div style={{ fontSize: 12, color: 'var(--text3)', marginBottom: 12 }}>
-          推定1RM計算から自動入力されます
-        </div>
+        <div className="rm-hint">推定1RM計算から自動入力されます</div>
         <div id="rm-table-wrap">
           {rows ? (
             <div className="table-wrap">

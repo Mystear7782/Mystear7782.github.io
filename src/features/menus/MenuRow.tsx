@@ -37,14 +37,14 @@ export function MenuRow({ menu, stats, onOpen, handle, rowRef, style, dragging, 
           <DragHandleIcon />
         </div>
       )}
-      <div className="menu-row-left">
-        <div className="menu-row-name">{menu.name}</div>
-        <div className="menu-row-tags">
+      <button type="button" className="menu-row-left">
+        <span className="menu-row-name">{menu.name}</span>
+        <span className="menu-row-tags">
           <span className={`tag ${tagClass(menu.type)}`}>{menu.type}</span>
           {menu.archived && <span className="tag tag-archived">アーカイブ済</span>}
           {stats.lastDate && <span className="menu-row-last">最終: {fmtDate(stats.lastDate)}</span>}
-        </div>
-      </div>
+        </span>
+      </button>
       <div className="menu-row-right">
         {isCardioMenu(menu) || stats.isCardio || menu.type === BODYWEIGHT ? null : stats.maxOrm >
           0 ? (

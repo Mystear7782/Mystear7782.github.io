@@ -1,54 +1,49 @@
-/* OAuth同意画面のスタイル。既存アプリ(style.css)と同じ配色・フォント・ダークテーマ。
-   style.css には依存させない（アプリ側の変更で同意画面が壊れないように、必要な変数だけ複製）。 */
+/* OAuth同意画面のスタイル。アプリ本体と同じ配色・文字・形。
+   アプリの global.css には依存させない（アプリ側の変更で同意画面が壊れないように、必要な値だけ複製）。 */
 :root{
-  --font:'Noto Sans JP',sans-serif;
-  --bg:#f5f6f7;--bg3:#f1f2f4;--surface:#ffffff;
-  --border:#e0e3e8;--border2:#c8cdd6;
-  --text:#111827;--text2:#374151;--text3:#6b7280;
-  --accent:#0ea5e9;--accent-t:#0369a1;
-  --red:#dc2626;--red-bg:#fee2e2;--red-t:#991b1b;
-  --amber-bg:#fef3c7;--amber-t:#92400e;
-  --shadow:0 4px 14px rgba(17,24,39,.09),0 2px 4px rgba(17,24,39,.05);
-  --r:14px;--r-sm:10px;
+  color-scheme:light dark;
+  --font:-apple-system,BlinkMacSystemFont,'SF Pro Text','Hiragino Sans','Noto Sans JP',sans-serif;
+  --bg:#F2F2F7;--card:#FFFFFF;--fill:#F2F2F7;
+  --label:#000000;--label2:rgba(60,60,67,0.75);--sep:rgba(60,60,67,0.29);
+  --tint:#0862C4;--tint-fill:#0A6FE0;--tint-soft:rgba(8,98,196,0.14);
+  --danger:#D70015;--danger-soft:rgba(215,0,21,0.10);--energy-soft:rgba(162,77,0,0.12);
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --bg:#0f1117;--bg3:#1f2229;--surface:#1a1d23;
-    --border:#252930;--border2:#333840;
-    --text:#f9fafb;--text2:#9ca3af;--text3:#6b7280;
-    --accent:#38bdf8;--accent-t:#7dd3fc;
-    --red:#f87171;--red-bg:#450a0a;--red-t:#fca5a5;
-    --amber-bg:#1c1001;--amber-t:#fde68a;
-    --shadow:0 4px 14px rgba(0,0,0,.4);
+    --bg:#000000;--card:#1C1C1E;--fill:#2C2C2E;
+    --label:#FFFFFF;--label2:rgba(235,235,245,0.6);--sep:rgba(84,84,88,0.65);
+    --tint:#409CFF;--tint-soft:rgba(64,156,255,0.18);
+    --danger:#FF6961;--danger-soft:rgba(255,105,97,0.16);--energy-soft:rgba(255,159,10,0.16);
   }
 }
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}
+html,body{min-height:100%;background:var(--bg);color:var(--label);font-family:var(--font);-webkit-font-smoothing:antialiased}
 body{padding:calc(24px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
 .oc-wrap{max-width:420px;margin:0 auto}
-.oc-logo{font-size:20px;font-weight:700;text-align:center;margin-bottom:16px}
+.oc-logo{font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.01em;text-align:center;margin-bottom:16px}
 .oc-logo span{opacity:.65;font-weight:400}
-.oc-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);padding:20px}
-.oc-title{font-size:18px;font-weight:700;margin-bottom:10px}
-.oc-lead{font-size:14px;line-height:1.7;color:var(--text2);margin-bottom:14px;word-break:break-word}
-.oc-lead strong{color:var(--text)}
-.oc-muted{font-size:13px;color:var(--text3);line-height:1.6}
+.oc-card{background:var(--card);border-radius:26px;padding:20px 16px}
+.oc-title{font-size:22px;line-height:28px;font-weight:600;margin-bottom:10px}
+.oc-lead{font-size:15px;line-height:1.6;color:var(--label);margin-bottom:14px;word-break:break-word}
+.oc-lead strong{color:var(--label)}
+.oc-muted{font-size:13px;color:var(--label2);line-height:1.6}
 .oc-small{margin-top:14px;font-size:12px}
-.oc-details{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:13px;background:var(--bg3);border-radius:var(--r-sm);padding:12px 14px;margin-bottom:14px}
-.oc-details dt{color:var(--text3);white-space:nowrap}
-.oc-details dd{color:var(--text);word-break:break-all}
-.oc-warn{font-size:13px;line-height:1.7;background:var(--amber-bg);color:var(--amber-t);border-radius:var(--r-sm);padding:10px 12px;margin-bottom:14px}
-.oc-error{font-size:13px;line-height:1.6;background:var(--red-bg);color:var(--red-t);border-radius:var(--r-sm);padding:10px 12px;margin:12px 0}
-.oc-label{display:block;font-size:12px;font-weight:500;color:var(--text2);margin:14px 0 6px}
-.oc-input{width:100%;background:var(--bg3);border:1.5px solid var(--border);color:var(--text);font-family:var(--font);font-size:16px;padding:11px 14px;border-radius:var(--r-sm);outline:none}
-.oc-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(14,165,233,.12)}
+.oc-details{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:13px;background:var(--fill);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.oc-details dt{color:var(--label2);white-space:nowrap}
+.oc-details dd{color:var(--label);word-break:break-all}
+.oc-warn{font-size:13px;line-height:1.7;background:var(--energy-soft);color:var(--label);border-radius:14px;padding:10px 12px;margin-bottom:14px}
+.oc-error{font-size:13px;line-height:1.6;background:var(--danger-soft);color:var(--label);border-radius:14px;padding:10px 12px;margin:12px 0}
+.oc-label{display:block;font-size:13px;font-weight:600;color:var(--label2);margin:14px 0 6px}
+.oc-input{width:100%;min-height:44px;background:var(--fill);border:1px solid transparent;color:var(--label);font-family:var(--font);font-size:17px;padding:10px 14px;border-radius:12px;outline:none}
+.oc-input:focus{border-color:var(--tint);box-shadow:0 0 0 3px var(--tint-soft)}
 .oc-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.oc-btn{width:100%;padding:13px;border-radius:var(--r-sm);font-family:var(--font);font-size:15px;font-weight:700;border:1.5px solid transparent;cursor:pointer;margin-top:6px}
+.oc-btn{width:100%;min-height:52px;padding:0 16px;border:none;border-radius:26px;font-family:var(--font);font-size:17px;font-weight:600;cursor:pointer;margin-top:12px}
 .oc-btn:disabled{opacity:.55;cursor:default}
-.oc-btn-primary{background:var(--accent);color:#fff}
-.oc-btn-secondary{background:transparent;color:var(--text2);border-color:var(--border2)}
-.oc-link{background:none;border:0;color:var(--accent-t);font:inherit;text-decoration:underline;cursor:pointer;padding:0 2px}
-.oc-spinner{width:28px;height:28px;margin:8px auto 12px;border-radius:50%;border:3px solid var(--border2);border-top-color:var(--accent);animation:oc-spin .8s linear infinite}
+.oc-btn-primary{background:var(--tint-fill);color:#fff}
+.oc-btn-secondary{background:var(--fill);color:var(--tint)}
+.oc-link{background:none;border:0;color:var(--tint);font:inherit;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 8px}
+.oc-spinner{width:28px;height:28px;margin:8px auto 12px;border-radius:50%;border:3px solid var(--sep);border-top-color:var(--tint);animation:oc-spin .8s linear infinite}
 .oc-card #oc-loading,#oc-loading{text-align:center}
 @keyframes oc-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.oc-spinner{animation:none}}

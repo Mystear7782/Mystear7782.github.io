@@ -168,7 +168,9 @@ export function StrengthForm({ menu, session, draft, onDraftChange, onSaved }: S
                   className={`set-row${editing ? ' editing' : ''}`}
                   onClick={() => editSet(s.id)}
                 >
-                  <div className="set-num">{i + 1}</div>
+                  <button type="button" className="set-num" aria-label={`セット${i + 1}を編集`}>
+                    {i + 1}
+                  </button>
                   <div className="set-main">
                     {!isBodyweight && (
                       <>
