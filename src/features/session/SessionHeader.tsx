@@ -17,14 +17,12 @@ export type SessionFormProps = {
   onFinished: () => void
 }
 
-/** 画面上部の「📋 メニュー名 · 時刻」バー */
+/** 画面上部の「メニュー名 · 時刻」 */
 export function SessionBar({ menu, time }: { menu: Exercise; time: string }) {
   return (
     <div className="set-session-bar">
-      📋 <strong>{menu.name}</strong>
-      {time && time !== '00:00' && (
-        <span style={{ fontSize: 11, color: 'var(--nav-text)' }}>· {time}</span>
-      )}
+      <strong>{menu.name}</strong>
+      {time && time !== '00:00' && <span>· {time}</span>}
     </div>
   )
 }
@@ -72,6 +70,7 @@ export function DateTimeRow({
         type="time"
         className="date-input time-input"
         id="sess-time"
+        aria-label="記録時刻"
         value={value.time}
         onChange={(e) => change({ ...value, time: e.target.value })}
       />

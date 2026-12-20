@@ -41,7 +41,7 @@ export function MenuAddPage() {
 
   return (
     <Page id="add-menu">
-      <SectionHead title="メニューの追加" sub="部位・種別・メニュー名を入力してください" />
+      <SectionHead sub="部位・種別・メニュー名を入力してください" />
       <div className="card">
         <MenuFields
           withPlaceholder

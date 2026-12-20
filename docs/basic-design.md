@@ -7,6 +7,7 @@
 | 1.0〜1.6 | 2026-03-21〜08-15 | 素のJS版（localStorage保存）の設計。1.6はメニューセット詳細・長押し並び替え・部位「その他」まで |
 | 2.0 | 2026-10-11 | **React移行（フェーズ3）に合わせて全面改訂**。Vite + React + TypeScript、データはSupabase(PostgreSQL)、認証・ダッシュボード・体重・食事、メニューセットのDB化、ドラッグハンドル方式の並び替え、自作Service Worker、CSP強化、MCP連携を反映。旧版の記述（localStorage・CDN読み込み・`unsafe-inline`）は削除 |
 | 2.1 | 2026-10-11 | 旧アプリ(`legacy/`)をGitタグ `legacy-vanilla-js` に移して削除。MCPにメニューセットのツールを追加。バックログ（B-02a/06/14/15）を廃止 |
+| 2.2 | 2026-12-20 | **デザイン刷新**（`docs/design-apple-plan.md`）。iOS風の見た目に変更（大見出し、浮かぶタブバー、色とフォントのトークン）。機能・データの変更はない |
 
 旧版（素のJS版）の機能との差分は `docs/migration-diff.md` を参照。
 
@@ -81,7 +82,7 @@ training_recorder/
 │   ├── components/             共通部品（レイアウト・サイドバー・フッター・トースト・グラフ・モーダル）
 │   ├── lib/                    supabaseクライアント・定数・日付・1RM・集計・CSV・並び替えフック
 │   ├── sw/                     Service Worker（sw.ts, routing.ts, legacyCaches.ts）
-│   ├── styles/global.css       旧アプリのCSS（デザイントークン含む）
+│   ├── styles/global.css       デザイントークンと全画面のスタイル
 │   └── types/                  database.ts（DB型の自動生成）, domain.ts
 ├── public/                     manifest用アイコン, oauth-consent.html/js/css（単独の静的ページ）
 ├── e2e/                        Playwright E2Eテスト
@@ -164,7 +165,8 @@ training_recorder/
 | 対象端末 | iPhone（Safari / PWAモード） |
 | オフライン | 過去の記録の閲覧は可能。書き込みはオンライン時のみ（オフライン中の書き込みはエラーを知らせる） |
 | ダークモード | 端末設定に自動連動（`prefers-color-scheme`） |
-| フォント | Noto Sans JP |
+| フォント | システムフォント（iPhoneでは San Francisco / ヒラギノ） |
+| アクセシビリティ | 文字のコントラスト4.5:1以上（24px以上は3:1）、操作部品44px以上。「透明度を下げる」「視差効果を減らす」の設定に追従 |
 
 ### 5.2 セキュリティ
 

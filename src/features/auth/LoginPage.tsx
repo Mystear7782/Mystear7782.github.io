@@ -40,36 +40,38 @@ export function LoginPage() {
           Workout<span>tracker</span>
         </div>
         <div className="auth-sub">ログインしてください</div>
-        <div className="form-group">
-          <input
-            type="email"
-            className="form-input"
-            id="auth-email"
-            placeholder="メールアドレス"
-            autoComplete="username"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-        </div>
-        <div className="form-group">
-          <input
-            type="password"
-            className="form-input"
-            id="auth-password"
-            placeholder="パスワード"
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-        </div>
-        {error && (
-          <div id="auth-error" className="auth-error" role="alert">
-            {error}
+        <div className="card">
+          <div className="form-group">
+            <input
+              type="email"
+              className="form-input"
+              id="auth-email"
+              placeholder="メールアドレス"
+              autoComplete="username"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
           </div>
-        )}
-        <button className="btn-primary" id="auth-login-btn" type="submit" disabled={busy}>
-          ログイン
-        </button>
+          <div className="form-group">
+            <input
+              type="password"
+              className="form-input"
+              id="auth-password"
+              placeholder="パスワード"
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </div>
+          {error && (
+            <div id="auth-error" className="auth-error" role="alert">
+              {error}
+            </div>
+          )}
+          <button className="btn-primary" id="auth-login-btn" type="submit" disabled={busy}>
+            ログイン
+          </button>
+        </div>
       </form>
     </div>
   )

@@ -3,7 +3,7 @@ import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { useExercises } from '@/api/exercises'
 import { useSessions } from '@/api/sessions'
 import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from '@/components/icons'
-import { EmptyState, Page, QueryBoundary, SectionHead } from '@/components/ui'
+import { EmptyState, ListCard, Page, QueryBoundary, SectionHead, Segment } from '@/components/ui'
 import { ANALYSIS_CATEGORIES, dotColor } from '@/lib/constants'
 import { fmtDate, today, ymd } from '@/lib/format'
 import { groupByExercise, isCardioMenu, menuStats, sessionStats } from '@/lib/stats'
@@ -51,25 +51,15 @@ export function AnalysisPage() {
 
   return (
     <Page id="analysis">
-      <SectionHead title="メニュー分析" sub="トレーニングの記録を可視化します" />
-      <div className="ana-tabs">
-        <button
-          type="button"
-          className={`ana-tab${tab === 'cal' ? ' active' : ''}`}
-          id="ana-tab-cal"
-          onClick={() => setState({ tab: null })}
-        >
-          カレンダー
-        </button>
-        <button
-          type="button"
-          className={`ana-tab${tab === 'menu' ? ' active' : ''}`}
-          id="ana-tab-menu"
-          onClick={() => setState({ tab: 'menu' })}
-        >
-          メニュー
-        </button>
-      </div>
+      <SectionHead sub="トレーニングの記録を可視化します" />
+      <Segment
+        items={[
+          { value: 'cal', label: 'カレンダー', id: 'ana-tab-cal' },
+          { value: 'menu', label: 'メニュー', id: 'ana-tab-menu' },
+        ]}
+        value={tab === 'cal' ? 'cal' : 'menu'}
+        onChange={(v) => (v === 'cal' ? setState({ tab: null }) : setState({ tab: 'menu' }))}
+      />
       <QueryBoundary
         isPending={exercises.isPending || sessions.isPending}
         isError={(exercises.isError && !exercises.data) || (sessions.isError && !sessions.data)}
@@ -144,16 +134,30 @@ function CalendarView({
     const cls = ['cal-cell']
     if (hasRec || dateStr === selected) cls.push('has-record')
     if (dateStr === todayStr) cls.push('today')
+    const body = (
+      <>
+        <span className="cal-day-num">{d}</span>
+        {hasRec && <span className="cal-dot" />}
+      </>
+    )
     cells.push(
-      <div
-        key={dateStr}
-        className={cls.join(' ')}
-        data-date={dateStr}
-        onClick={hasRec ? () => onSelect(dateStr) : undefined}
-      >
-        <div className="cal-day-num">{d}</div>
-        {hasRec && <div className="cal-dot" />}
-      </div>,
+      hasRec ? (
+        <button
+          type="button"
+          key={dateStr}
+          className={cls.join(' ')}
+          data-date={dateStr}
+          aria-label={`${month + 1}月${d}日の記録`}
+          aria-pressed={selected === dateStr}
+          onClick={() => onSelect(dateStr)}
+        >
+          {body}
+        </button>
+      ) : (
+        <div key={dateStr} className={cls.join(' ')} data-date={dateStr}>
+          {body}
+        </div>
+      ),
     )
   }
 
@@ -221,7 +225,8 @@ function CalendarDetail({
         const cardioSummary =
           `${c?.time != null ? c.time + '分 ' : ''} ${c?.dist != null ? c.dist + 'km ' : ''} ${c?.cal != null ? c.cal + 'kcal' : ''}`.trim()
         return (
-          <div
+          <button
+            type="button"
             key={s.id}
             className="cal-sess-row"
             onClick={() =>
@@ -231,27 +236,30 @@ function CalendarDetail({
               })
             }
           >
-            <div className="cal-sess-name">{menu.name}</div>
-            <div className="cal-sess-stats">
-              {isCardioMenu(menu) ? (
-                <div className="cal-sess-stat">
-                  有酸素<span>{cardioSummary || '—'}</span>
-                </div>
-              ) : (
-                <>
-                  <div className="cal-sess-stat">
-                    セット数<span>{st.setCount}</span>
-                  </div>
-                  <div className="cal-sess-stat">
-                    最大1RM<span>{st.maxOrm.toFixed(1)} kg</span>
-                  </div>
-                  <div className="cal-sess-stat">
-                    ボリューム<span>{st.volume.toFixed(0)} kg</span>
-                  </div>
-                </>
-              )}
-            </div>
-          </div>
+            <span className="cal-sess-body">
+              <span className="cal-sess-name">{menu.name}</span>
+              <span className="cal-sess-stats">
+                {isCardioMenu(menu) ? (
+                  <span className="cal-sess-stat">
+                    有酸素<span>{cardioSummary || '—'}</span>
+                  </span>
+                ) : (
+                  <>
+                    <span className="cal-sess-stat">
+                      セット数<span>{st.setCount}</span>
+                    </span>
+                    <span className="cal-sess-stat">
+                      最大1RM<span>{st.maxOrm.toFixed(1)} kg</span>
+                    </span>
+                    <span className="cal-sess-stat">
+                      ボリューム<span>{st.volume.toFixed(0)} kg</span>
+                    </span>
+                  </>
+                )}
+              </span>
+            </span>
+            <ChevronRightIcon />
+          </button>
         )
       })}
     </div>
@@ -292,26 +300,29 @@ function MenuAnalysisList({
               <div className="group-name">{cat}</div>
               <div className="group-cnt">{items.length}件</div>
             </div>
-            {items.map((m) => {
-              const list = byExercise.get(m.id) ?? []
-              const st = menuStats(m, list)
-              return (
-                <div
-                  className="ana-menu-row"
-                  key={m.id}
-                  onClick={() => navigate(`/analysis/${m.id}`)}
-                >
-                  <div style={{ flex: 1 }}>
-                    <div className="ana-menu-name">{m.name}</div>
-                    <div className="ana-menu-meta">
-                      {list.length}セッション
-                      {!st.isCardio && st.maxOrm > 0 ? ` · 最大1RM ${st.maxOrm} kg` : ''}
-                    </div>
-                  </div>
-                  <span style={{ color: 'var(--text3)', fontSize: 16 }}>›</span>
-                </div>
-              )
-            })}
+            <ListCard className="ana-list">
+              {items.map((m) => {
+                const list = byExercise.get(m.id) ?? []
+                const st = menuStats(m, list)
+                return (
+                  <button
+                    type="button"
+                    className="ana-menu-row"
+                    key={m.id}
+                    onClick={() => navigate(`/analysis/${m.id}`)}
+                  >
+                    <span className="ana-menu-body">
+                      <span className="ana-menu-name">{m.name}</span>
+                      <span className="ana-menu-meta">
+                        {list.length}セッション
+                        {!st.isCardio && st.maxOrm > 0 ? ` · 最大1RM ${st.maxOrm} kg` : ''}
+                      </span>
+                    </span>
+                    <ChevronRightIcon />
+                  </button>
+                )
+              })}
+            </ListCard>
           </div>
         )
       })}

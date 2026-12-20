@@ -22,7 +22,7 @@ export function MenuListPage() {
 
   return (
     <Page id="menu-list">
-      <SectionHead title="メニュー一覧" sub="部位ごとに登録したメニューが表示されます" />
+      <SectionHead sub="部位ごとに登録したメニューが表示されます" />
       <div className="list-toolbar">
         <button
           type="button"

@@ -29,7 +29,7 @@ export function RmPage() {
 
   return (
     <Page id="rm">
-      <SectionHead title="RM換算表" sub="推定1RMの計算と1〜10rep換算を行います" />
+      <SectionHead sub="推定1RMの計算と1〜10rep換算を行います" />
 
       <div className="card">
         <div className="card-label">推定1RM 計算</div>
@@ -103,16 +103,14 @@ export function RmPage() {
               inputMode="decimal"
               min="0"
               step="0.5"
-              style={{ fontSize: 16, padding: '10px 40px 10px 12px' }}
+              style={{ fontSize: 17, padding: '10px 40px 10px 12px' }}
               value={max}
               onChange={(e) => setMax(e.target.value)}
             />
             <span className="big-unit">kg</span>
           </div>
         </div>
-        <div style={{ fontSize: 11, color: 'var(--text3)', marginBottom: 12 }}>
-          推定1RM計算から自動入力されます
-        </div>
+        <div className="rm-hint">推定1RM計算から自動入力されます</div>
         <div id="rm-table-wrap">
           {rows ? (
             <div className="table-wrap">

@@ -10,7 +10,7 @@ import {
   TrashIcon,
   UnarchiveIcon,
 } from '@/components/icons'
-import { BackButton, EmptyState, Page, QueryBoundary } from '@/components/ui'
+import { BackButton, EmptyState, ListCard, Page, QueryBoundary, StatTile } from '@/components/ui'
 import { exportMenuCsv } from '@/features/csv/exportCsv'
 import { tagClass } from '@/lib/constants'
 import { fmtDate } from '@/lib/format'
@@ -125,11 +125,7 @@ export function MenuDetailPage() {
           <div className="detail-name">{menu.name}</div>
           <div className="detail-tags">
             <span className={`tag ${tagClass(menu.type)}`}>{menu.type}</span>
-            {menu.type !== menu.category && (
-              <span className="tag" style={{ background: 'var(--bg3)', color: 'var(--text3)' }}>
-                {menu.category}
-              </span>
-            )}
+            {menu.type !== menu.category && <span className="tag">{menu.category}</span>}
             {menu.archived && <span className="tag tag-archived">アーカイブ済</span>}
           </div>
           <div className="stats-grid">
@@ -181,12 +177,7 @@ export function MenuDetailPage() {
           )}
           <button
             type="button"
-            className="btn-action"
-            style={{
-              borderColor: 'var(--green)',
-              color: 'var(--green-t)',
-              background: 'var(--green-bg)',
-            }}
+            className="btn-action csv-export"
             onClick={() => exportMenuCsv(menu, menuSessions)}
           >
             <DownloadIcon />
@@ -199,7 +190,7 @@ export function MenuDetailPage() {
         </div>
 
         {menuSessions.length ? (
-          <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
+          <ListCard className="hist-card">
             <div className="table-wrap">
               <table className="hist-table">
                 <thead>
@@ -247,7 +238,7 @@ export function MenuDetailPage() {
                 </tbody>
               </table>
             </div>
-          </div>
+          </ListCard>
         ) : (
           <EmptyState
             compact
@@ -277,13 +268,7 @@ function StatBox({
   always?: boolean
 }) {
   const has = always || !!value
-  return (
-    <div className="stat-box">
-      <div className="stat-val">{has ? value : '—'}</div>
-      <div className="stat-unit">{has ? unit : ''}</div>
-      <div className="stat-label">{label}</div>
-    </div>
-  )
+  return <StatTile label={label} value={has ? value : '—'} unit={has ? unit : ''} />
 }
 
 function HistoryRow({
@@ -299,14 +284,13 @@ function HistoryRow({
 }) {
   const timeLabel =
     session.time && session.time !== '00:00' ? (
-      <div style={{ fontSize: 10, color: 'var(--text3)' }}>{session.time}</div>
+      <span className="td-time">{session.time}</span>
     ) : null
   const del = (
     <td>
       <button
         type="button"
         className="btn-del"
-        style={{ fontSize: 11, padding: '4px 7px' }}
         aria-label="セッションを削除"
         onClick={(e) => {
           e.stopPropagation()
@@ -319,8 +303,11 @@ function HistoryRow({
   )
   const dateCell = (
     <td className="td-date">
-      {fmtDate(session.date)}
-      {timeLabel}
+      {/* 行のonClickで開く。ボタンはキーボード操作のために置いている */}
+      <button type="button" className="td-link">
+        {fmtDate(session.date)}
+        {timeLabel}
+      </button>
     </td>
   )
 
@@ -342,7 +329,7 @@ function HistoryRow({
     return (
       <tr className="clickable" onClick={onOpen}>
         {dateCell}
-        <td style={{ color: 'var(--text3)' }}>{st.setCount}セット</td>
+        <td>{st.setCount}セット</td>
         <td className="td-vol">{st.totalReps > 0 ? `${st.totalReps} 回` : '—'}</td>
         {del}
       </tr>
@@ -351,7 +338,7 @@ function HistoryRow({
   return (
     <tr className="clickable" onClick={onOpen}>
       {dateCell}
-      <td style={{ color: 'var(--text3)' }}>{st.setCount}セット</td>
+      <td>{st.setCount}セット</td>
       <td>{st.maxWeight > 0 ? `${st.maxWeight} kg` : '—'}</td>
       <td className="td-vol">{st.volume > 0 ? `${st.volume.toFixed(0)} kg` : '—'}</td>
       <td className="td-1rm">{st.maxOrm > 0 ? `${st.maxOrm.toFixed(1)} kg` : '—'}</td>

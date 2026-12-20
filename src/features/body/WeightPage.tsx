@@ -1,7 +1,14 @@
 import { useMemo, useState } from 'react'
 import { useBodyWeights, useDeleteBodyWeight, useSaveBodyWeight } from '@/api/bodyWeights'
 import { LazyLineChart as LineChart } from '@/components/LazyLineChart'
-import { EmptyState, LoadingButton, Page, QueryBoundary, SectionHead } from '@/components/ui'
+import {
+  EmptyState,
+  ListCard,
+  LoadingButton,
+  Page,
+  QueryBoundary,
+  SectionHead,
+} from '@/components/ui'
 import { fmtDate, fmtDateShort, today } from '@/lib/format'
 import { toast } from '@/lib/toast'
 import { BodyTabs } from './BodyTabs'
@@ -73,7 +80,7 @@ export function WeightPage() {
 
   return (
     <Page id="weight">
-      <SectionHead title="体重ログ" sub="日々の体重を記録します（1日に複数回の記録も可能です）" />
+      <SectionHead sub="日々の体重を記録します（1日に複数回の記録も可能です）" />
       <BodyTabs active="weight" />
       <div className="card">
         <div className="card-label">体重を記録</div>
@@ -87,7 +94,7 @@ export function WeightPage() {
             onChange={(e) => setDate(e.target.value)}
           />
         </div>
-        <div className="rm-input-box" style={{ marginBottom: 14 }}>
+        <div className="rm-input-box form-group">
           <label htmlFor="weight-inp-value">体重</label>
           <div className="rm-input-wrap">
             <input
@@ -115,9 +122,8 @@ export function WeightPage() {
         {editingId && (
           <button
             type="button"
-            className="btn-mini"
+            className="btn-mini block"
             id="weight-cancel-btn"
-            style={{ marginTop: 8, width: '100%' }}
             onClick={resetForm}
           >
             キャンセル
@@ -154,37 +160,34 @@ export function WeightPage() {
               desc="上のフォームから体重を記録してください"
             />
           ) : (
-            list.map((w) => (
-              <div className="prog-card" key={w.id}>
-                <div className="prog-card-head">
-                  <div>
-                    <div className="prog-card-name">{w.weight_kg} kg</div>
-                    <div className="prog-card-meta">{fmtDate(w.log_date)}</div>
+            <ListCard className="rec-list">
+              {list.map((w) => (
+                <div className="prog-card" key={w.id}>
+                  <div className="prog-card-head">
+                    <div>
+                      <div className="prog-card-name">{w.weight_kg} kg</div>
+                      <div className="prog-card-meta">{fmtDate(w.log_date)}</div>
+                    </div>
+                  </div>
+                  <div className="rec-actions">
+                    <button
+                      type="button"
+                      className="btn-mini"
+                      onClick={() => {
+                        setEditingId(w.id)
+                        setDate(w.log_date)
+                        setValue(String(w.weight_kg))
+                      }}
+                    >
+                      編集
+                    </button>
+                    <button type="button" className="btn-mini danger" onClick={() => del(w.id)}>
+                      削除
+                    </button>
                   </div>
                 </div>
-                <div className="menu-actions" style={{ marginTop: 10, marginBottom: 0 }}>
-                  <button
-                    type="button"
-                    className="btn-mini"
-                    onClick={() => {
-                      setEditingId(w.id)
-                      setDate(w.log_date)
-                      setValue(String(w.weight_kg))
-                    }}
-                  >
-                    編集
-                  </button>
-                  <button
-                    type="button"
-                    className="btn-mini"
-                    style={{ borderColor: 'var(--red)', color: 'var(--red-t)' }}
-                    onClick={() => del(w.id)}
-                  >
-                    削除
-                  </button>
-                </div>
-              </div>
-            ))
+              ))}
+            </ListCard>
           )}
         </QueryBoundary>
       </div>

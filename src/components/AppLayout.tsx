@@ -4,19 +4,22 @@ import { useExercises } from '@/api/exercises'
 import { useSessions } from '@/api/sessions'
 import { BootOverlay } from './BootOverlay'
 import { FooterNav } from './FooterNav'
+import { HeaderSlotContext } from './headerSlot'
 import { SettingsIcon } from './icons'
 import { Sidebar } from './Sidebar'
 import { ToastHost } from './ToastHost'
 import { TopProgress } from './TopProgress'
+import { IconButton } from './ui'
 
 type RouteHandle = { title?: string }
 
-/** ログイン後の共通レイアウト: ヘッダー（ハンバーガー+ページ名）・サイドバー・本体・フッターナビ */
+/** ログイン後の共通レイアウト: 大見出しと丸いボタン・サイドバー・本体・下のタブバー */
 export function AppLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const { pathname } = useLocation()
   const matches = useMatches()
   const content = useRef<HTMLDivElement>(null)
+  const [backSlot, setBackSlot] = useState<HTMLElement | null>(null)
 
   const titled = [...matches].reverse().find((m) => (m.handle as RouteHandle | undefined)?.title)
   const pageTitle = (titled?.handle as RouteHandle | undefined)?.title ?? ''
@@ -42,20 +45,23 @@ export function AppLayout() {
       />
       <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       <div id="app">
-        <div id="header">
-          <button
-            type="button"
-            id="hamburger"
-            className={sidebarOpen ? 'open' : ''}
-            aria-label="設定・その他メニュー"
-            onClick={() => setSidebarOpen((v) => !v)}
-          >
-            <SettingsIcon />
-          </button>
-          <div id="page-title">{pageTitle}</div>
-        </div>
         <div id="content" ref={content}>
-          <Outlet />
+          <div id="header">
+            <div id="header-back" ref={setBackSlot} />
+            <IconButton
+              id="hamburger"
+              className={sidebarOpen ? 'open' : undefined}
+              label="設定・その他メニュー"
+              aria-expanded={sidebarOpen}
+              onClick={() => setSidebarOpen((v) => !v)}
+            >
+              <SettingsIcon />
+            </IconButton>
+          </div>
+          <h1 id="page-title">{pageTitle}</h1>
+          <HeaderSlotContext.Provider value={backSlot}>
+            <Outlet />
+          </HeaderSlotContext.Provider>
         </div>
         <FooterNav />
       </div>

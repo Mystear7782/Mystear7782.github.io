@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>食事</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#409CFF;text-decoration:none}a:hover{color:#7AB8FF}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; background: #000000; color: #FFFFFF; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-variant-numeric: tabular-nums; padding: 62px 16px 0">
+<div style="display: flex; align-items: flex-end; justify-content: space-between">
+<div>
+<div style="font-size: 13px; font-weight: 600; color: rgba(235,235,245,0.6)">12月20日 日曜日</div>
+<h1 style="margin: 2px 0 0; font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -0.01em">食事</h1>
+</div>
+<button aria-label="日付を選ぶ" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.14); background: rgba(58,58,62,0.55); color: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg>
+</button>
+</div>
+
+<div role="group" aria-label="日付" style="margin-top: 14px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+<button onClick="{{ d.pick }}" aria-pressed="{{ d.on }}" style="height: 60px; border: none; border-radius: 18px; background: {{ d.bg }}; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; font-family: inherit">
+<span style="font-size: 12px; color: rgba(235,235,245,0.6)">{{ d.wd }}</span><span style="font-size: 17px; font-weight: 600">{{ d.n }}</span>
+</button>
+</sc-for>
+</div>
+
+<section style="margin-top: 12px; background: #1C1C1E; border-radius: 26px; padding: 14px 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<div style="font-size: 22px; font-weight: 600"><span style="color: #FF9F0A">1,071</span> <span style="font-size: 15px; font-weight: 500; color: rgba(235,235,245,0.6)">/ 2,300 kcal</span></div>
+<div style="font-size: 15px; color: rgba(235,235,245,0.6)">残り 1,229</div>
+</div>
+<div style="height: 8px; border-radius: 4px; background: rgba(255,159,10,0.22); margin-top: 10px"><div style="width: 47%; height: 8px; border-radius: 4px; background: #FF9F0A"></div></div>
+<div style="display: flex; gap: 16px; margin-top: 10px; font-size: 13px; color: rgba(235,235,245,0.6)"><span>P 108 / 140g</span><span>F 42g</span><span>C 64g</span></div>
+</section>
+
+<h2 style="margin: 16px 16px 6px; font-size: 13px; font-weight: 600; color: rgba(235,235,245,0.6); display: flex; justify-content: space-between">朝<span>488 kcal</span></h2>
+<div style="background: #1C1C1E; border-radius: 22px; padding: 12px 16px; display: flex; gap: 12px; align-items: center">
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 17px">鯖缶 ・ 木綿豆腐 ・ 納豆</div>
+<div style="font-size: 13px; color: rgba(235,235,245,0.6); margin-top: 2px">P 50.0 ・ F 28.4 ・ C 8.1</div>
+</div>
+<div style="display: flex; align-items: center; gap: 4px; height: 26px; padding: 0 10px; border-radius: 13px; background: rgba(64,156,255,0.16); color: #409CFF; font-size: 12px; font-weight: 600; flex: none">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>チャット
+</div>
+</div>
+
+<h2 style="margin: 16px 16px 6px; font-size: 13px; font-weight: 600; color: rgba(235,235,245,0.6); display: flex; justify-content: space-between">昼<span>583 kcal</span></h2>
+<div style="background: #1C1C1E; border-radius: 22px; padding: 12px 16px; display: flex; gap: 12px; align-items: center">
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 17px">鶏むね肉 ・ ご飯 ・ 卵2個</div>
+<div style="font-size: 13px; color: rgba(235,235,245,0.6); margin-top: 2px">P 57.8 ・ F 14.1 ・ C 56.1</div>
+</div>
+<div style="display: flex; align-items: center; gap: 4px; height: 26px; padding: 0 10px; border-radius: 13px; background: rgba(64,156,255,0.16); color: #409CFF; font-size: 12px; font-weight: 600; flex: none">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>チャット
+</div>
+</div>
+
+<h2 style="margin: 16px 16px 6px; font-size: 13px; font-weight: 600; color: rgba(235,235,245,0.6)">夜</h2>
+<button style="width: 100%; height: 52px; border: none; border-radius: 22px; background: #1C1C1E; color: #409CFF; font-size: 17px; display: flex; align-items: center; gap: 8px; padding: 0 16px; font-family: inherit">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>夜ごはんを追加
+</button>
+
+<div style="margin-top: 14px; font-size: 13px; line-height: 18px; color: rgba(235,235,245,0.6); padding: 0 16px">Claudeに「夜: そば100g、鶏もも100g、卵1個」のように送ると、PFCを推定してここに記録されます。</div>
+
+<nav aria-label="メインメニュー" style="position: absolute; left: 16px; right: 16px; bottom: 26px; display: flex; gap: 10px; align-items: center">
+<div style="flex: 1; height: 62px; border-radius: 31px; background: rgba(44,44,48,0.62); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.10); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 4px; box-sizing: border-box">
+<a href="Main.dc.html" style="border-radius: 27px; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="4"></circle></svg>今日</a>
+<a href="Session.dc.html" style="border-radius: 27px; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"></path></svg>記録</a>
+<a href="Meals.dc.html" aria-current="page" style="border-radius: 27px; background: rgba(255,255,255,0.12); color: #409CFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 600">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18M5 3v5a2 2 0 0 0 4 0V3M17 21V3c-2 0-3.5 2.5-3.5 6.5S15 14 17 14"></path></svg>食事</a>
+<a href="Exercise.dc.html" style="border-radius: 27px; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"></path></svg>分析</a>
+</div>
+<button aria-label="食事を追加" style="width: 62px; height: 62px; flex: none; border-radius: 31px; background: rgba(44,44,48,0.62); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.10); color: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+</button>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { day: 6 };
+}
+renderVals() {
+const wds = ['月', '火', '水', '木', '金', '土', '日'];
+return {
+days: wds.map((wd, i) => ({ wd: wd, n: 14 + i, on: this.state.day === i ? 'true' : 'false', bg: this.state.day === i ? '#2C2C2E' : 'transparent', pick: () => this.setState({ day: i }) }))
+};
+}
+}
+</script>
+</body>
+</html>

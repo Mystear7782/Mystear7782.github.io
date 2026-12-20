@@ -70,7 +70,7 @@ export function MenuSetModal({
       <div className="form-group">
         <div id="menuset-menu-checklist" className="menuset-checklist">
           {candidates.length === 0 ? (
-            <div style={{ fontSize: 12, color: 'var(--text3)' }}>
+            <div className="menuset-empty">
               先に「メニューの追加」からメニューを登録してください
             </div>
           ) : (
@@ -84,7 +84,7 @@ export function MenuSetModal({
                 />
                 <span className={`tag ${tagClass(m.type)}`}>{m.type}</span>
                 <span>{m.name}</span>
-                <span style={{ color: 'var(--text3)', fontSize: 11 }}>（{m.category}）</span>
+                <span className="menuset-member-cat">（{m.category}）</span>
               </label>
             ))
           )}

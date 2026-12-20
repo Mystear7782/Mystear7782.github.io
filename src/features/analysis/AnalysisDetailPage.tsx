@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom'
 import { useExercises } from '@/api/exercises'
 import { useSessions } from '@/api/sessions'
 import { LazyLineChart as LineChart } from '@/components/LazyLineChart'
-import { BackButton, EmptyState, Page, QueryBoundary } from '@/components/ui'
+import { BackButton, EmptyState, ListCard, Page, QueryBoundary } from '@/components/ui'
 import { tagClass } from '@/lib/constants'
 import { fmtDate, fmtDateShort } from '@/lib/format'
 import { sessionStats, sortSessionsAsc } from '@/lib/stats'
@@ -42,17 +42,11 @@ export function AnalysisDetailPage() {
             <EmptyState icon="🔍" title="メニューが見つかりません" />
           ) : (
             <>
-              <div style={{ marginBottom: 16 }}>
-                <div
-                  style={{ fontSize: 20, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}
-                >
-                  {menu.name}
-                </div>
-                <div style={{ display: 'flex', gap: 6 }}>
+              <div className="detail-heading">
+                <div className="detail-name">{menu.name}</div>
+                <div className="detail-tags">
                   <span className={`tag ${tagClass(menu.type)}`}>{menu.type}</span>
-                  <span className="tag" style={{ background: 'var(--bg3)', color: 'var(--text3)' }}>
-                    {menu.category}
-                  </span>
+                  <span className="tag">{menu.category}</span>
                 </div>
               </div>
 
@@ -93,7 +87,7 @@ export function AnalysisDetailPage() {
                     </div>
                   </div>
 
-                  <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
+                  <ListCard className="hist-card">
                     <div className="table-wrap">
                       <table className="hist-table">
                         <thead>
@@ -114,7 +108,7 @@ export function AnalysisDetailPage() {
                         </tbody>
                       </table>
                     </div>
-                  </div>
+                  </ListCard>
                 </>
               )}
             </>
