@@ -57,14 +57,19 @@ export function ListRow({
   sub,
   value,
   to,
+  state,
   onClick,
+  className,
 }: {
   icon?: ReactNode
   title: ReactNode
   sub?: ReactNode
   value?: ReactNode
   to?: string
+  /** リンク先の location.state */
+  state?: unknown
   onClick?: () => void
+  className?: string
 }) {
   const content = (
     <>
@@ -83,20 +88,20 @@ export function ListRow({
   )
   if (to)
     return (
-      <Link className="list-row" to={to} onClick={onClick}>
+      <Link className={cx('list-row', className)} to={to} state={state} onClick={onClick}>
         {content}
       </Link>
     )
   if (onClick)
     return (
-      <button type="button" className="list-row" onClick={onClick}>
+      <button type="button" className={cx('list-row', className)} onClick={onClick}>
         {content}
       </button>
     )
-  return <div className="list-row">{content}</div>
+  return <div className={cx('list-row', className)}>{content}</div>
 }
 
-/** 数値タイル */
+/** 数値タイル（ラベルの下に値と単位） */
 export function StatTile({
   label,
   value,
@@ -110,12 +115,12 @@ export function StatTile({
   color?: string
 }) {
   return (
-    <div className="stat-box">
-      <div className="stat-val" style={color ? { color } : undefined}>
-        {value}
-      </div>
-      {unit !== undefined && <div className="stat-unit">{unit}</div>}
+    <div className="stat-box tile">
       <div className="stat-label">{label}</div>
+      <span className="stat-val" style={color ? { color } : undefined}>
+        {value}
+      </span>
+      {unit && <span className="stat-unit"> {unit}</span>}
     </div>
   )
 }

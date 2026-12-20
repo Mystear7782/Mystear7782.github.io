@@ -204,6 +204,11 @@ button.icon-btn.glass{border:1px solid var(--glass-edge)}
 
 #dash-stats .stat-box{background:var(--card)}
 
+/* 数値タイル（ラベルの下に値） */
+.stat-box.tile{text-align:left;padding:12px 10px}
+#dash-stats{margin-top:0;margin-bottom:20px;gap:8px}
+#dash-stats .stat-box{border-radius:var(--r-list)}
+
 /* ④ MENU ACTIONS */
 .menu-actions{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .btn-action{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid transparent;background:var(--card);color:var(--tint);font-size:15px;font-weight:600;cursor:pointer}
@@ -225,39 +230,48 @@ button.icon-btn.glass{border:1px solid var(--glass-edge)}
 .hist-table tr.clickable:hover td{background:var(--surface2)}
 
 /* SET EDIT */
-.set-session-bar{background:var(--card);border-radius:var(--r-list);padding:12px 14px;font-size:15px;color:var(--label);margin-bottom:14px;display:flex;align-items:center;gap:8px;border:1px solid transparent}
-.set-session-bar strong{color:var(--label);font-weight:600}
+.set-session-bar{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:22px;line-height:28px;color:var(--label)}
+.set-session-bar strong{font-weight:600}
+.set-session-bar span{font-size:15px;color:var(--label2)}
 
 /* ③ 日付選択 */
-.date-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;background:var(--surface);border:1px solid transparent;border-radius:var(--r-list);padding:12px 14px}
-.date-row label{font-size:13px;font-weight:700;color:var(--text3);letter-spacing:.8px;text-transform:uppercase;white-space:nowrap;flex-shrink:0}
+.date-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;background:var(--card);border-radius:var(--r-list);padding:8px 8px 8px 16px}
+.date-row label{font-size:13px;font-weight:600;color:var(--label2);white-space:nowrap;flex-shrink:0}
 .date-input{flex:1;min-width:0;min-height:44px;background:var(--fill);border:1px solid transparent;color:var(--label);font-family:var(--font);border-radius:var(--r-input);outline:none;transition:border-color .18s,box-shadow .18s;font-size:15px;padding:8px 12px}
 .date-input:focus{border-color:var(--accent)}
 .time-input{flex:0 0 110px;min-width:0}
 
 .set-input-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-.input-box label{display:block;font-size:12px;font-weight:700;color:var(--text3);letter-spacing:1px;margin-bottom:6px;text-transform:uppercase}
+.input-box label{display:block;font-size:13px;font-weight:600;color:var(--label2);margin-bottom:6px}
 .big-wrap{position:relative}
 .big-input{width:100%;background:var(--fill);border:1px solid transparent;color:var(--label);font-family:var(--font);border-radius:var(--r-input);outline:none;transition:border-color .18s,box-shadow .18s;font-size:30px;font-weight:700;padding:10px 40px 10px 14px}
 .big-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--tint-soft)}
 .big-unit{position:absolute;right:12px;bottom:14px;font-size:12px;color:var(--text3);font-weight:600}
 .orm-preview{background:var(--fill);border-radius:var(--r-tile);padding:10px 12px;font-size:13px;color:var(--label2);margin-bottom:12px;min-height:40px}
-.set-list{display:flex;flex-direction:column;gap:8px}
-.set-row{background:var(--surface);border:1px solid transparent;border-radius:var(--r-list);padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .18s}
-.set-row:hover{border-color:var(--accent)}
-.set-row.editing{border-color:var(--accent);background:var(--accent-bg)}
-.set-num{width:26px;height:26px;background:var(--fill);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--label2);flex-shrink:0}
-.set-info{flex:1}
-.set-main{font-size:17px;font-weight:600;color:var(--text)}
-.set-sub{font-size:13px;color:var(--label2);margin-top:2px;font-weight:500}
-.set-edit-hint{font-size:12px;color:var(--text3);margin-top:1px}
+.set-list{padding:0 8px 0 16px}
+.set-head,.set-row{display:grid;grid-template-columns:40px minmax(0,1.2fr) minmax(0,.9fr) minmax(0,1.2fr) 20px 44px;column-gap:6px;align-items:center}
+.is-bodyweight .set-head,.is-bodyweight .set-row{grid-template-columns:40px minmax(0,1fr) 20px 44px}
+.set-head{min-height:32px;font-size:13px;color:var(--label2);border-bottom:1px solid var(--sep)}
+.set-head span:not(:first-child){text-align:right}
+.set-row{min-height:52px;cursor:pointer;border-bottom:1px solid var(--sep)}
+.set-row.editing{background:var(--tint-soft)}
+.set-num{font-size:15px;font-weight:600;color:var(--label2)}
+.set-main{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);column-gap:6px;text-align:right;font-size:17px;color:var(--label)}
+.is-bodyweight .set-main{grid-column:span 1;grid-template-columns:minmax(0,1fr)}
+.set-sub{text-align:right;font-size:17px;font-weight:600;color:var(--label)}
+.set-main small,.set-sub small{font-size:13px;font-weight:400;color:var(--label2)}
+.set-done{display:flex;color:var(--success)}
+.set-row .btn-del{background:transparent}
+.set-edit-hint{grid-column:1/-1;font-size:13px;color:var(--label);padding-bottom:8px}
+.set-list-foot{padding:8px 0;font-size:13px;color:var(--label2);text-align:center}
+.set-empty{padding:24px 0;text-align:center;font-size:15px;color:var(--label2)}
 .btn-del{width:44px;height:44px;background:var(--danger-soft);border-radius:22px;color:var(--danger);font-size:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .btn-del:hover{opacity:.8}
 
 /* CARDIO FORM */
 .cardio-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .cardio-field{display:flex;flex-direction:column;gap:5px}
-.cardio-field label{font-size:12px;font-weight:700;color:var(--text3);letter-spacing:1px;text-transform:uppercase}
+.cardio-field label{font-size:13px;font-weight:600;color:var(--label2)}
 .cardio-input-wrap{position:relative}
 .cardio-input{width:100%;background:var(--fill);border:1px solid transparent;color:var(--label);font-family:var(--font);border-radius:var(--r-input);outline:none;transition:border-color .18s,box-shadow .18s;font-size:22px;font-weight:700;padding:10px 44px 10px 12px}
 .cardio-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--tint-soft)}
@@ -412,21 +426,13 @@ button.icon-btn.glass{border:1px solid var(--glass-edge)}
 .fn-item.active .fn-label{font-weight:600}
 
 /* DASHBOARD */
-.qa-row{display:flex;gap:8px;margin-bottom:18px}
-.qa-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;
-  border-radius:var(--r-list);border:1px solid transparent;background:var(--surface);
-  color:var(--text2);font-size:12px;font-weight:600;font-family:var(--font);cursor:pointer;transition:all .18s}
-.qa-btn svg{width:20px;height:20px}
-.qa-btn:hover{border-color:var(--border2)}
-.qa-btn.qa-accent{border-color:var(--accent);color:var(--tint);background:var(--accent-bg)}
-.qa-btn.qa-green{border-color:var(--tint);color:var(--tint);background:var(--tint-soft)}
-.dash-recent-row{background:var(--surface);border:1px solid transparent;border-radius:var(--r-list);
-  padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;
-  margin-bottom:8px;cursor:pointer;transition:all .18s}
-.dash-recent-row:hover{border-color:var(--accent)}
-.dash-recent-name{font-size:15px;font-weight:600;color:var(--text)}
-.dash-recent-date{font-size:12px;color:var(--text3);margin-top:2px}
-.dash-recent-val{font-size:13px;color:var(--text2);white-space:nowrap}
+.qa-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.qa-btn{display:flex;align-items:center;justify-content:center;gap:8px}
+.qa-btn svg{width:20px;height:20px;flex-shrink:0}
+.qa-row .btn-primary{grid-column:1/-1}
+/* 画面の地の上の補助ボタンはカードの色にする */
+.qa-row .btn-secondary{background:var(--card)}
+.dash-recent-val{font-size:15px}
 
 /* 視差効果を減らす設定では、開閉やトーストの動きを止める */
 @media (prefers-reduced-motion:reduce){#sidebar,#overlay,#toast,#top-progress{transition:none}}

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useSaveCardio } from '@/api/sessions'
-import { LoadingButton } from '@/components/ui'
+import { LoadingButton, SectionLabel } from '@/components/ui'
 import { toast } from '@/lib/toast'
 import type { Cardio } from '@/types/domain'
 import { DateTimeRow, SessionBar, type SessionFormProps } from './SessionHeader'
@@ -172,9 +172,7 @@ export function CardioForm({
       <div id="cardio-preview">
         {hasAny && (
           <>
-            <div className="card-label" style={{ padding: '0 2px', marginBottom: 8 }}>
-              入力中のプレビュー
-            </div>
+            <SectionLabel>入力中のプレビュー</SectionLabel>
             <div className="cardio-record">
               <div className="cardio-record-head">
                 <div className="cardio-record-title">{menu.name}</div>

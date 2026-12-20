@@ -17,14 +17,12 @@ export type SessionFormProps = {
   onFinished: () => void
 }
 
-/** 画面上部の「📋 メニュー名 · 時刻」バー */
+/** 画面上部の「メニュー名 · 時刻」 */
 export function SessionBar({ menu, time }: { menu: Exercise; time: string }) {
   return (
     <div className="set-session-bar">
-      📋 <strong>{menu.name}</strong>
-      {time && time !== '00:00' && (
-        <span style={{ fontSize: 12, color: 'var(--label2)' }}>· {time}</span>
-      )}
+      <strong>{menu.name}</strong>
+      {time && time !== '00:00' && <span>· {time}</span>}
     </div>
   )
 }

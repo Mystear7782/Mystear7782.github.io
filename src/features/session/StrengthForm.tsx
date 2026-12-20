@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useDeleteSet, useRecordSet, useUpdateSet } from '@/api/sessions'
-import { LoadingButton } from '@/components/ui'
+import { CheckIcon } from '@/components/icons'
+import { ListCard, LoadingButton, SectionLabel } from '@/components/ui'
 import { BODYWEIGHT } from '@/lib/constants'
 import { orm } from '@/lib/one-rm'
 import { toast } from '@/lib/toast'
@@ -147,53 +148,73 @@ export function StrengthForm({ menu, session, draft, onDraftChange, onSaved }: S
         </LoadingButton>
       </div>
 
-      <div
-        className="card-label"
-        id="set-count-label"
-        style={{ padding: '0 2px', marginBottom: 8 }}
-      >
-        記録済みセット（{sets.length}セット）
-      </div>
-      <div className="set-list" id="set-list">
+      <SectionLabel id="set-count-label">記録済みセット（{sets.length}セット）</SectionLabel>
+      <ListCard className={`set-list${isBodyweight ? ' is-bodyweight' : ''}`} id="set-list">
         {sets.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: 24, color: 'var(--text3)', fontSize: 15 }}>
-            まだセットが追加されていません
-          </div>
+          <div className="set-empty">まだセットが追加されていません</div>
         ) : (
-          sets.map((s, i) => {
-            const editing = s.id === editingSetId
-            return (
-              <div
-                key={s.id}
-                className={`set-row${editing ? ' editing' : ''}`}
-                onClick={() => editSet(s.id)}
-              >
-                <div className="set-num">{i + 1}</div>
-                <div className="set-info">
-                  <div className="set-main">
-                    {isBodyweight ? `${s.reps} 回` : `${s.weight} kg × ${s.reps} 回`}
-                  </div>
-                  {!isBodyweight && <div className="set-sub">1RM：{orm(s.weight, s.reps)} kg</div>}
-                  <div className="set-edit-hint">
-                    {editing ? '✏️ 編集中 — 上のフォームで変更できます' : 'タップして編集'}
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  className="btn-del"
-                  aria-label={`セット${i + 1}を削除`}
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    void removeSet(s.id, i)
-                  }}
+          <>
+            <div className="set-head" aria-hidden="true">
+              <span>セット</span>
+              {!isBodyweight && <span>重量</span>}
+              <span>回数</span>
+              {!isBodyweight && <span>推定1RM</span>}
+            </div>
+            {sets.map((s, i) => {
+              const editing = s.id === editingSetId
+              return (
+                <div
+                  key={s.id}
+                  className={`set-row${editing ? ' editing' : ''}`}
+                  onClick={() => editSet(s.id)}
                 >
-                  ✕
-                </button>
-              </div>
-            )
-          })
+                  <div className="set-num">{i + 1}</div>
+                  <div className="set-main">
+                    {!isBodyweight && (
+                      <>
+                        <span>
+                          {s.weight}
+                          <small> kg</small>
+                        </span>{' '}
+                        <span className="sr-only">×</span>{' '}
+                      </>
+                    )}
+                    <span>
+                      {s.reps}
+                      <small> 回</small>
+                    </span>
+                  </div>
+                  {!isBodyweight && (
+                    <div className="set-sub">
+                      <span className="sr-only">1RM：</span>
+                      {orm(s.weight, s.reps)}
+                      <small> kg</small>
+                    </div>
+                  )}
+                  <span className="set-done" aria-hidden="true">
+                    <CheckIcon />
+                  </span>
+                  <button
+                    type="button"
+                    className="btn-del"
+                    aria-label={`セット${i + 1}を削除`}
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      void removeSet(s.id, i)
+                    }}
+                  >
+                    ✕
+                  </button>
+                  {editing && (
+                    <div className="set-edit-hint">✏️ 編集中 — 上のフォームで変更できます</div>
+                  )}
+                </div>
+              )
+            })}
+            <div className="set-list-foot">タップして編集</div>
+          </>
         )}
-      </div>
+      </ListCard>
     </>
   )
 }

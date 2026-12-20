@@ -80,6 +80,12 @@ export const CalendarIcon = (p: SVGProps<SVGSVGElement>) => (
   </svg>
 )
 
+export const CheckIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} strokeWidth={2.4} width={18} height={18} strokeLinecap="round" {...p}>
+    <path d="M3 8.5l3.2 3.2L13 5" />
+  </svg>
+)
+
 /** 行の左端にある「つまみ(ハンドル)」。6点ドット */
 export const DragHandleIcon = () => (
   <svg viewBox="0 0 24 24" width="18" height="18">
