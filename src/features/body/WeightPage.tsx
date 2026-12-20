@@ -73,7 +73,7 @@ export function WeightPage() {
 
   return (
     <Page id="weight">
-      <SectionHead title="体重ログ" sub="日々の体重を記録します（1日に複数回の記録も可能です）" />
+      <SectionHead sub="日々の体重を記録します（1日に複数回の記録も可能です）" />
       <BodyTabs active="weight" />
       <div className="card">
         <div className="card-label">体重を記録</div>

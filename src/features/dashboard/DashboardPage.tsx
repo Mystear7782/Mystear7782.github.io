@@ -107,7 +107,7 @@ export function DashboardPage() {
 
   return (
     <Page id="dashboard">
-      <SectionHead title="ダッシュボード" sub="直近7日の記録とクイックアクセス" />
+      <SectionHead sub="直近7日の記録とクイックアクセス" />
       <div className="card-label" style={{ padding: '0 2px' }}>
         直近7日
       </div>

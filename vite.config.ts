@@ -66,8 +66,8 @@ export default defineConfig(({ mode }) => {
           scope: './',
           display: 'standalone',
           orientation: 'portrait',
-          background_color: '#0d0f14',
-          theme_color: '#0d0f14',
+          background_color: '#000000',
+          theme_color: '#000000',
           lang: 'ja',
           icons: [
             { src: 'apple-touch-icon.png', sizes: '180x180', type: 'image/png' },

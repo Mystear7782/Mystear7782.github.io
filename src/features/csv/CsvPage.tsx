@@ -55,7 +55,7 @@ export function CsvPage() {
 
   return (
     <Page id="csv">
-      <SectionHead title="CSV出力 / 入力" sub="データのエクスポートとインポートができます" />
+      <SectionHead sub="データのエクスポートとインポートができます" />
 
       <div className="csv-section">
         <div className="csv-section-title">

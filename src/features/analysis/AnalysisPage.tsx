@@ -51,7 +51,7 @@ export function AnalysisPage() {
 
   return (
     <Page id="analysis">
-      <SectionHead title="メニュー分析" sub="トレーニングの記録を可視化します" />
+      <SectionHead sub="トレーニングの記録を可視化します" />
       <div className="ana-tabs">
         <button
           type="button"

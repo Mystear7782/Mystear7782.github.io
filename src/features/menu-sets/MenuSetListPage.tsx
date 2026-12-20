@@ -30,10 +30,7 @@ export function MenuSetListPage() {
 
   return (
     <Page id="menuset-list">
-      <SectionHead
-        title="メニューセット"
-        sub="よく使うメニューの組み合わせをセットとして登録・一覧できます"
-      />
+      <SectionHead sub="よく使うメニューの組み合わせをセットとして登録・一覧できます" />
       <button
         type="button"
         className="btn-primary"

@@ -29,7 +29,7 @@ export function RmPage() {
 
   return (
     <Page id="rm">
-      <SectionHead title="RM換算表" sub="推定1RMの計算と1〜10rep換算を行います" />
+      <SectionHead sub="推定1RMの計算と1〜10rep換算を行います" />
 
       <div className="card">
         <div className="card-label">推定1RM 計算</div>

@@ -98,10 +98,7 @@ export function MealPage() {
 
   return (
     <Page id="meal">
-      <SectionHead
-        title="食事記録"
-        sub="たんぱく質・脂質・炭水化物を入力するとカロリーを自動計算します"
-      />
+      <SectionHead sub="たんぱく質・脂質・炭水化物を入力するとカロリーを自動計算します" />
       <BodyTabs active="meal" />
       <div className="card">
         <div className="card-label">食事を記録</div>

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 
 type Item = { path: string; icon: ReactNode; label: string; match: (pathname: string) => boolean }
 
@@ -33,12 +33,12 @@ const SECTIONS: { title: string; items: Item[] }[] = [
   },
 ]
 
-/** 左上の設定アイコンから開くサイドバー（メニュー管理・分析・設定など） */
+/** 右上の設定アイコンから開くサイドバー（メニュー管理・分析・設定など） */
 export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const navigate = useNavigate()
   const { pathname } = useLocation()
   return (
-    <div id="sidebar" className={open ? 'show' : ''}>
+    // 閉じている間は、画面外の項目にキーボードで移動できないようにする
+    <div id="sidebar" className={open ? 'show' : ''} inert={!open}>
       <div className="sb-head">
         <div className="sb-logo">
           Workout<span>tracker</span>
@@ -50,18 +50,18 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
           <div key={section.title}>
             <div className="sb-sec">{section.title}</div>
             {section.items.map((item) => (
-              <div
+              <Link
                 key={item.path}
-                role="link"
+                to={item.path}
                 className={`sb-item${item.match(pathname) ? ' active' : ''}`}
-                onClick={() => {
-                  navigate(item.path)
-                  onClose()
-                }}
+                aria-current={item.match(pathname) ? 'page' : undefined}
+                onClick={onClose}
               >
-                <span className="sb-icon">{item.icon}</span>
+                <span className="sb-icon" aria-hidden="true">
+                  {item.icon}
+                </span>
                 {item.label}
-              </div>
+              </Link>
             ))}
           </div>
         ))}

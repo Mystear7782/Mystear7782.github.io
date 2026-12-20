@@ -1,6 +1,8 @@
 // 共通のUI部品。旧アプリのCSSクラス/IDをそのまま使い、見た目を変えない。
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import { useContext, type ButtonHTMLAttributes, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
+import { HeaderSlotContext } from './headerSlot'
 import { BackIcon } from './icons'
 
 /** ページ全体の枠。旧アプリの `page active` と `page-<名前>` のIDを引き継ぐ */
@@ -12,11 +14,11 @@ export function Page({ id, children }: { id: string; children: ReactNode }) {
   )
 }
 
-export function SectionHead({ title, sub }: { title: string; sub?: string }) {
+/** 画面の説明文。画面名は AppLayout の大見出しが出す */
+export function SectionHead({ sub }: { sub: string }) {
   return (
     <div className="sec-head">
-      <div className="sec-title">{title}</div>
-      {sub && <div className="sec-sub">{sub}</div>}
+      <div className="sec-sub">{sub}</div>
     </div>
   )
 }
@@ -35,12 +37,23 @@ export function BackButton({
   labelId?: string
 }) {
   const navigate = useNavigate()
-  return (
-    <button type="button" className="back-btn" id={id} onClick={() => navigate(to)}>
+  const slot = useContext(HeaderSlotContext)
+  const button = (
+    <button
+      type="button"
+      className="icon-btn glass back-btn"
+      id={id}
+      aria-label={label}
+      onClick={() => navigate(to)}
+    >
       <BackIcon />
-      <span id={labelId}>{label}</span>
+      <span id={labelId} className="sr-only">
+        {label}
+      </span>
     </button>
   )
+  if (slot === undefined) return button
+  return slot && createPortal(button, slot)
 }
 
 export function EmptyState({

@@ -4,13 +4,13 @@
   color-scheme:light dark;
   --font:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif;
   --bg:#F2F2F7;--card:#FFFFFF;--fill:#F2F2F7;--seg-on:#FFFFFF;
-  --label:#000000;--label2:rgba(60,60,67,0.6);--sep:rgba(60,60,67,0.29);
-  --tint:#0A6FE0;--tint-fill:#0A6FE0;--energy:#B35600;--energy-fill:#D96E00;
-  --success:#248A3D;--danger:#D70015;
+  --label:#000000;--label2:rgba(60,60,67,0.75);--sep:rgba(60,60,67,0.29);
+  --tint:#0862C4;--tint-fill:#0A6FE0;--energy:#A24D00;--energy-fill:#D96E00;
+  --success:#1B7031;--danger:#D70015;
   --glass:rgba(255,255,255,0.72);--glass-edge:rgba(0,0,0,0.08);--glass-hi:inset 0 1px 0 rgba(255,255,255,0.6);
   /* 色の16%透過（チップ・選択中の地） */
-  --tint-soft:rgba(10,111,224,0.16);--energy-soft:rgba(179,86,0,0.16);
-  --success-soft:rgba(36,138,61,0.16);--danger-soft:rgba(215,0,21,0.16);
+  --tint-soft:rgba(8,98,196,0.16);--energy-soft:rgba(162,77,0,0.16);
+  --success-soft:rgba(27,112,49,0.16);--danger-soft:rgba(215,0,21,0.16);
 
   /* 旧名（新しい値へのエイリアス。部品の作り替えに合わせて順次なくす） */
   --bg2:var(--card);--bg3:var(--fill);--surface:var(--card);--surface2:var(--fill);
@@ -20,25 +20,26 @@
   --green:var(--success);--green-bg:var(--success-soft);--green-t:var(--success);
   --red:var(--danger);--red-bg:var(--danger-soft);--red-t:var(--danger);
   --amber:var(--energy);--amber-bg:var(--energy-soft);--amber-t:var(--energy);
-  /* ヘッダー・サイドバー・下のタブは、骨組みを作り替えるまで暗い地のまま
-     （iOSのPWAは black-translucent のためステータスバーの文字が常に白） */
-  --nav-bg:#1C1C1E;--nav-text:#FFFFFF;--nav-text2:rgba(235,235,245,0.6);--nav-active:#409CFF;
-  --nav-active-bg:rgba(64,156,255,0.16);--nav-hover:rgba(255,255,255,.06);
-
   --shadow-xs:0 1px 2px rgba(0,0,0,.05);
   --shadow-sm:0 2px 6px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.04);
   --shadow:0 4px 14px rgba(0,0,0,.09),0 2px 4px rgba(0,0,0,.05);
-  --r:14px;--r-sm:10px;--r-xs:7px;--header-h:56px;--sw:268px;--footer-h:58px;
+  --r:14px;--r-sm:10px;--r-xs:7px;--sw:268px;
+  --tabbar-h:62px;--tabbar-gap:26px;
+  --tabbar-space:calc(var(--tabbar-h) + var(--tabbar-gap) + env(safe-area-inset-bottom));
+  --tab-selected:rgba(0,0,0,0.06);
+  --glass-shadow:var(--glass-hi),0 8px 24px rgba(0,0,0,0.12);
 }
 @media (prefers-color-scheme:dark){
   :root{
     --bg:#000000;--card:#1C1C1E;--fill:#2C2C2E;--seg-on:#636366;
     --label:#FFFFFF;--label2:rgba(235,235,245,0.6);--sep:rgba(84,84,88,0.65);
     --tint:#409CFF;--tint-fill:#0A6FE0;--energy:#FF9F0A;--energy-fill:#FF9F0A;
-    --success:#30D158;--danger:#FF453A;
+    --success:#30D158;--danger:#FF6961;
     --glass:rgba(44,44,48,0.62);--glass-edge:rgba(255,255,255,0.14);--glass-hi:inset 0 1px 0 rgba(255,255,255,0.10);
     --tint-soft:rgba(64,156,255,0.16);--energy-soft:rgba(255,159,10,0.16);
-    --success-soft:rgba(48,209,88,0.16);--danger-soft:rgba(255,69,58,0.16);
+    --success-soft:rgba(48,209,88,0.16);--danger-soft:rgba(255,105,97,0.16);
+    --tab-selected:rgba(255,255,255,0.12);
+    --glass-shadow:var(--glass-hi);
     --shadow-xs:0 1px 2px rgba(0,0,0,.3);
     --shadow-sm:0 2px 8px rgba(0,0,0,.35);
     --shadow:0 4px 18px rgba(0,0,0,.45);
@@ -56,52 +57,53 @@ input,select{font-family:var(--font)}
 #root{height:100%}
 #app{height:100%;display:flex;flex-direction:column}
 
-/* HEADER */
-/* viewport-fit=cover によりコンテンツがノッチ/ステータスバー領域まで伸びるため、
-   ヘッダー上部にsafe-area-inset-top分のパディングを確保してステータスバーとの重なりを防ぐ */
-#header{height:calc(var(--header-h) + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);background:var(--nav-bg);display:flex;align-items:center;gap:10px;padding-left:14px;padding-right:14px;flex-shrink:0;z-index:20;box-shadow:0 1px 0 rgba(255,255,255,.05)}
-#hamburger{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-xs);border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.06);color:var(--nav-text);flex-shrink:0;transition:background .2s}
-#hamburger:hover{background:rgba(255,255,255,.1)}
-#hamburger svg{flex-shrink:0}
-#page-title{font-size:17px;font-weight:700;color:#fff;flex:1;letter-spacing:.2px}
+/* Liquid Glass: 中身の上に浮かぶ操作部品（下のタブバー・上の丸いボタン）だけに使う */
+.glass{background:var(--glass);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow)}
+@media (prefers-reduced-transparency:reduce){.glass{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:var(--card)}}
+
+/* HEADER: 丸いボタンはスクロールしても上に残り、大見出しは中身と一緒に流れる */
+#header{position:sticky;top:0;height:0;z-index:20}
+#header-back,#hamburger{position:absolute;top:calc(env(safe-area-inset-top) + 12px)}
+#header-back{left:16px}
+#hamburger{right:16px}
+.icon-btn{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--label);flex-shrink:0}
+/* button の border:none より後に効かせる */
+button.icon-btn.glass{border:1px solid var(--glass-edge)}
+#hamburger svg{width:22px;height:22px}
+#page-title{font-size:34px;line-height:41px;font-weight:700;letter-spacing:-0.01em;color:var(--label);
+  padding:calc(env(safe-area-inset-top) + 13px) 72px 0 16px}
+/* 戻るボタンがある画面は、見出しをボタンの下に置く */
+#content:has(#header-back:not(:empty)) #page-title{padding-top:calc(env(safe-area-inset-top) + 64px);padding-right:16px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* SIDEBAR */
-#overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);backdrop-filter:blur(4px);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
 #overlay.show{opacity:1;pointer-events:all}
-#sidebar{position:fixed;top:0;left:0;height:100%;width:var(--sw);background:var(--nav-bg);z-index:50;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .28s cubic-bezier(.4,0,.2,1);box-shadow:var(--shadow)}
+#sidebar{position:fixed;top:0;left:0;height:100%;width:var(--sw);background:var(--card);z-index:50;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .28s cubic-bezier(.4,0,.2,1)}
 #sidebar.show{transform:translateX(0)}
-.sb-head{padding:calc(22px + env(safe-area-inset-top)) 18px 16px;border-bottom:1px solid rgba(255,255,255,.07)}
-.sb-logo{font-size:22px;font-weight:700;color:#fff}
-.sb-logo span{color:var(--nav-active)}
-.sb-tagline{font-size:12px;color:var(--nav-text2);margin-top:2px;letter-spacing:.5px}
-.sb-nav{flex:1;padding:8px 10px;overflow-y:auto}
-.sb-sec{font-size:12px;font-weight:700;color:var(--nav-text2);letter-spacing:1.5px;text-transform:uppercase;padding:14px 10px 6px}
-.sb-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:var(--r-sm);color:var(--nav-text);font-size:15px;cursor:pointer;transition:all .18s;margin-bottom:1px}
-.sb-item:hover{background:var(--nav-hover);color:var(--nav-text)}
-.sb-item.active{background:var(--nav-active-bg);color:var(--nav-active);font-weight:500}
-.sb-item.disabled{opacity:.35;cursor:not-allowed;pointer-events:none}
-.sb-icon{font-size:15px;width:20px;text-align:center;flex-shrink:0}
-.sb-badge{margin-left:auto;font-size:12px;font-weight:500;background:rgba(255,255,255,.07);color:var(--nav-text2);padding:2px 8px;border-radius:20px}
+.sb-head{padding:calc(22px + env(safe-area-inset-top)) 16px 16px;border-bottom:1px solid var(--sep)}
+.sb-logo{font-size:22px;font-weight:700;color:var(--label)}
+.sb-logo span{color:var(--tint)}
+.sb-tagline{font-size:12px;color:var(--label2);margin-top:2px;letter-spacing:.5px}
+.sb-nav{flex:1;padding:0 8px calc(8px + env(safe-area-inset-bottom));overflow-y:auto}
+.sb-sec{font-size:13px;line-height:18px;font-weight:600;color:var(--label2);padding:16px 12px 4px}
+.sb-item{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:14px;color:var(--label);font-size:17px;text-decoration:none}
+.sb-item + .sb-item{border-top:1px solid var(--sep);border-radius:0 0 14px 14px}
+@media (hover:hover){.sb-item:hover{background:var(--fill)}}
+.sb-item.active{background:var(--tint-soft);color:var(--tint);font-weight:600}
+.sb-icon{font-size:17px;width:22px;text-align:center;flex-shrink:0}
 
 /* CONTENT */
-#content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg)}
-.page{display:none;padding:16px}
+/* 下のタブバーが中身に重なるので、その分の余白を下に取る */
+#content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);padding-bottom:var(--tabbar-space);scroll-padding:72px 0 var(--tabbar-space)}
+.page{display:none;padding:12px 16px 16px}
 .page.active{display:block}
 
-/* ① BACK BUTTON — アイコン付き・押しやすいサイズ */
-.back-btn{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:10px 16px;margin-bottom:16px;
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--r-sm);color:var(--text2);
-  font-size:15px;font-weight:500;
-  box-shadow:var(--shadow-xs);transition:all .18s;min-height:40px;
-}
-.back-btn:hover{border-color:var(--accent);color:var(--accent);box-shadow:var(--shadow-sm)}
-.back-btn svg{width:16px;height:16px;flex-shrink:0}
+.back-btn svg{width:20px;height:20px}
 
 /* SEC HEADER */
-.sec-head{margin-bottom:18px}
+.sec-head{margin-bottom:12px}
 .sec-title{font-size:17px;font-weight:700;color:var(--text)}
 .sec-sub{font-size:13px;color:var(--text3);margin-top:3px}
 
@@ -388,23 +390,22 @@ input,select{font-family:var(--font)}
 /* 非表示時はtransformでの位置ずらしだけでなくopacity:0でも隠す。
    フッターナビ追加に伴いbottom位置が引き上がり、位置ずらしだけでは
    非表示時にフッター中央付近とtoastの丸い背景が重なって見えてしまうため */
-#toast{position:fixed;bottom:calc(var(--footer-h) + env(safe-area-inset-bottom) + 20px);left:50%;transform:translateX(-50%) translateY(70px);opacity:0;background:var(--card);color:var(--label);padding:11px 20px;border-radius:30px;font-size:15px;font-weight:500;z-index:999;transition:transform .3s cubic-bezier(.4,0,.2,1),opacity .3s;white-space:nowrap;box-shadow:var(--shadow);pointer-events:none;border:1px solid var(--sep)}
+#toast{position:fixed;bottom:calc(var(--tabbar-space) + 12px);left:50%;transform:translateX(-50%) translateY(70px);opacity:0;background:var(--card);color:var(--label);padding:11px 20px;border-radius:30px;font-size:15px;font-weight:500;z-index:999;transition:transform .3s cubic-bezier(.4,0,.2,1),opacity .3s;white-space:nowrap;box-shadow:var(--shadow);pointer-events:none;border:1px solid var(--sep)}
 #toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 ::-webkit-scrollbar{width:4px;height:4px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
 
-/* FOOTER NAV */
-#footer-nav{flex-shrink:0;display:flex;background:var(--nav-bg);border-top:1px solid rgba(84,84,88,0.65);
-  padding:6px 2px calc(6px + env(safe-area-inset-bottom)) 2px;z-index:20;box-shadow:0 -1px 0 rgba(255,255,255,.04)}
-.fn-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  padding:6px 2px;color:var(--nav-text);cursor:pointer;transition:color .15s;
-  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.fn-item svg{width:22px;height:22px;flex-shrink:0}
-.fn-icon-wrap{display:flex;align-items:center;justify-content:center;width:38px;height:24px;border-radius:12px;transition:background .15s}
-.fn-label{font-size:11px;font-weight:600}
-.fn-item.active{color:var(--nav-active)}
-.fn-item.active .fn-icon-wrap{background:var(--nav-active-bg)}
+/* FOOTER NAV: 浮かぶガラスのタブバー */
+#footer-nav{position:fixed;left:16px;right:16px;bottom:calc(var(--tabbar-gap) + env(safe-area-inset-bottom));z-index:20;
+  height:var(--tabbar-h);max-width:520px;margin:0 auto;border-radius:31px;padding:4px;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.fn-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:27px;
+  color:var(--label);text-decoration:none;-webkit-user-select:none;user-select:none}
+.fn-item svg{width:24px;height:24px;flex-shrink:0}
+.fn-label{font-size:11px;line-height:13px;font-weight:500}
+.fn-item.active{color:var(--tint);background:var(--tab-selected)}
+.fn-item.active .fn-label{font-weight:600}
 
 /* DASHBOARD */
 .qa-row{display:flex;gap:8px;margin-bottom:18px}

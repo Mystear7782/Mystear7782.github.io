@@ -20,7 +20,7 @@ export function ConfigPage() {
 
   return (
     <Page id="config">
-      <SectionHead title="設定" sub="アカウントの確認とログアウト" />
+      <SectionHead sub="アカウントの確認とログアウト" />
       <div className="card">
         <div className="card-label">ログイン中のアカウント</div>
         <div id="config-account" style={{ fontSize: 15, marginBottom: 14, wordBreak: 'break-all' }}>
